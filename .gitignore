@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+# installed packages
+node_modules/
+venv/
+.venv/
+__pycache__/
+# made by prepare.sh and build.sh
+ankit-sir-2026/fr/
+ankit-sir-2026/*.ttf
+ankit-sir-2026/grain.png
+ankit-sir-2026/events.json
+ankit-sir-2026/mix.wav
+ankit-sir-2026/nomusic.wav
+ankit-sir-2026/part*.mp4
+ankit-sir-2026/parts.txt
+ankit-sir-2026/video.mp4
+ankit-sir-2026/st_*.png

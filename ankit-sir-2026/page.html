@@ -1,0 +1,124 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><style>
+@font-face{font-family:Kh;src:url(Khand-Bold.ttf)}@font-face{font-family:KhS;src:url(Khand-SemiBold.ttf)}
+@font-face{font-family:Ka;src:url(Kalam-Bold.ttf)}@font-face{font-family:Mu;src:url(Mukta-Bold.ttf)}
+:root{--paper:#f6eee1;--omr:#d23b62;--omrl:#eeb9c3;--ink:#1c3a9e;--blk:#1b1a1f}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#cam{position:absolute;left:0;top:0;width:1080px;will-change:transform}
+.scr{position:absolute;left:0;width:1080px;height:1920px}
+.tm{position:absolute;left:0;width:34px;height:20px;background:var(--blk)}
+.rule{position:absolute;left:70px;right:56px;height:3px;background:var(--omrl)}
+.ph{position:absolute;background:#fffdf8;padding:14px;box-shadow:0 3px 5px rgba(60,35,25,.26),0 16px 26px rgba(60,35,25,.16)}
+.ph canvas{display:block;width:100%;height:100%}
+.hw{position:absolute;font-family:Ka;color:var(--ink);line-height:1.28;white-space:pre}
+.pr{position:absolute;font-family:Kh;color:var(--blk);line-height:1.12;white-space:pre}
+.box{position:absolute;border:4px solid var(--omr)}
+.opt{position:absolute;left:96px;height:112px;display:flex;align-items:center;gap:34px;font-family:KhS;font-size:76px;color:var(--blk);white-space:pre}
+.bub{width:84px;height:84px;border:5px solid var(--omr);border-radius:50%;display:grid;place-items:center;font-family:KhS;font-size:46px;color:var(--omr);position:relative;line-height:1;padding-top:4px;flex:none}
+.bub svg,.mb svg{clip-path:circle(47%);position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}
+#hud{position:absolute;left:0;top:0;width:1080px;height:322px;background:var(--paper);border-bottom:4px solid var(--omr)}
+#hud .lab{position:absolute;left:70px;top:146px;font-family:Kh;font-size:58px;color:var(--blk);line-height:1}
+#hud .lab2{position:absolute;right:60px;top:150px;font-family:KhS;font-size:44px;color:var(--omr);line-height:1.1}
+#mbs{position:absolute;left:66px;right:56px;top:226px;display:flex;justify-content:space-between}
+.mb{width:68px;height:68px;border:4px solid var(--omr);border-radius:50%;position:relative;display:grid;place-items:center;font-family:KhS;font-size:31px;color:var(--omr);line-height:1;padding-top:3px}
+.cap{position:absolute;left:0;width:1080px;text-align:center;font-family:Mu;font-size:70px;line-height:1.25;color:var(--blk);white-space:pre}
+.cap b{color:var(--omr);font-weight:400}
+#stamp{position:absolute;border:9px solid var(--omr);color:var(--omr);font-family:Kh;font-size:112px;line-height:1;padding:24px 40px 12px;border-radius:12px}
+#grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
+</style><body><div id="cam"></div><div id="hud"><div class="lab">उत्तर पुस्तिका</div><div class="lab2">साल 2026</div><div id="mbs"></div></div><div id="grain"></div>
+<script>
+const B=.6,H=1920,$=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild},cam=document.getElementById('cam'),hud=document.getElementById('hud');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),eio=x=>{x=cl(x);return x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2};
+const back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const IM={},load=[];function im(s){if(!IM[s]){const i=new Image();i.src=s;IM[s]=i;load.push(i.decode())}return IM[s]}
+const scrib=(r)=>`<svg viewBox="0 0 100 100"><path class="sc" pathLength="1" d="M22 34 L70 16 L16 52 L84 26 L14 66 L88 40 L20 80 L88 56 L34 90 L84 72 L56 92" fill="none" stroke="#1c3a9e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.1" stroke-dashoffset="1.1"/></svg>`;
+const M=['ज','फ़','मा','अ','म','जू','जु','अ','सि','अ','न','दि'];
+document.getElementById('mbs').innerHTML=M.map(m=>`<div class="mb">${m}${scrib()}</div>`).join('');
+const mbp=[...document.querySelectorAll('.mb .sc')];
+// screens: start time
+const WT=t=>t+(t<4.9?0:t<6?.6:t<7.3?1.2:t<8.4?1.8:t<9.7?2.4:t<10.8?3:t<18.7?3.6:t<19.8?4.2:t<24.7?4.8:t<25.8?5.4:6);
+const S=[0,3.6,6,8.4,10.8,17.4,19.8,23.4,25.8,29.4].map(WT),E=40.2,END=45.6;
+const sc=S.map((_,i)=>{const e=$(`<div class="scr" style="top:${i*H}px"></div>`);cam.append(e);for(let k=0;k<24;k++)e.append($(`<div class="tm" style="top:${30+k*80}px"></div>`));return e});
+const anim=[];
+// photo: src, video frames, rect, rot, time, crop focus
+function ph(s,o){o.t=WT(o.t);const e=$(`<div class="ph" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px"><canvas width="${o.w-28}" height="${o.h-28}"></canvas></div>`);sc[s].append(e);
+ const c=e.querySelector('canvas').getContext('2d'),W=o.w-28,Hh=o.h-28;
+ const seg=o.seg||[{img:o.img,t:o.t}];seg.forEach(g=>{if(g.fr)for(let i=1;i<=g.n;i++)im(`fr/${g.fr}/${String(i).padStart(3,'0')}.jpg`);else im(`img/${g.img}.jpg`)});
+ anim.push(t=>{const u=(t-o.t)/.3,v=u>0;e.style.visibility=v?'visible':'hidden';if(!v)return;
+  const k=back(u);e.style.transform=`translateY(${(1-eo(u))*-70}px) rotate(${o.r+(1-k)*(o.r>0?5:-5)}deg) scale(${1+.22*(1-k)})`;e.style.opacity=cl(u*3);
+  let g=seg[0];for(const q of seg)if(t>=q.t)g=q;const lt=t-g.t;
+  const I=g.fr?im(`fr/${g.fr}/${String(cl(Math.floor(lt*30+1.001),1,g.n)).padStart(3,'0')}.jpg`):im(`img/${g.img}.jpg`);
+  const z=(g.fr?1.0:1.02+.022*Math.max(0,lt)),s=Math.max(W/I.naturalWidth,Hh/I.naturalHeight)*z,w=I.naturalWidth*s,h=I.naturalHeight*s,fx=g.fx??o.fx??.5,fy=g.fy??o.fy??.5;
+  c.imageSmoothingQuality='high';c.drawImage(I,(W-w)*fx,(Hh-h)*fy,w,h)})}
+function hw(s,o){o.t=WT(o.t);const e=$(`<div class="hw" style="left:${o.x}px;top:${o.y}px;font-size:${o.f||62}px;transform:rotate(${o.r||0}deg);${o.c?'width:'+o.c+'px;text-align:center;':''}">${o.s}</div>`);sc[s].append(e);
+ anim.push(t=>{const u=cl((t-o.t)/(o.d||.5));e.style.clipPath=`inset(-20% ${(1-u)*104-4}% -20% -4%)`})}
+function pr(s,o){if(o.t!=null)o.t=WT(o.t);const e=$(`<div class="pr" style="left:${o.x}px;top:${o.y}px;font-size:${o.f}px;${o.css||''}">${o.s}</div>`);sc[s].append(e);if(o.t!=null)anim.push(t=>{const u=eo((t-o.t)/.35);e.style.opacity=u;e.style.transform=`translateY(${(1-u)*24}px)`});return e}
+const mfill=[];const mon=(i,t)=>mfill.push([i,WT(t)]);
+// ---- 0 question
+function question(s,t0,ans){
+ const q=sc[s];
+ if(!ans){q.append($(`<div class="box" style="left:66px;top:196px;width:958px;height:520px"></div>`));
+  pr(s,{x:100,y:232,f:58,s:'प्रवेश पत्र',css:'color:var(--omr);font-family:KhS;'});
+  pr(s,{x:100,y:318,f:46,s:'नाम',css:'font-family:KhS;color:var(--omr)'});pr(s,{x:100,y:378,f:80,s:'अंकित भाटी सर'});
+  pr(s,{x:100,y:506,f:46,s:'विषय',css:'font-family:KhS;color:var(--omr)'});pr(s,{x:100,y:566,f:80,s:'साल 2026'});
+  ph(s,{img:'admit',x:612,y:222,w:386,h:468,r:0,t:-1,fy:.1})}
+ const y=ans?420:776,G=ans?156:132;
+ pr(s,{x:96,y:y,f:112,s:'2026 में अंकित सर ने\nक्या कमाया?',t:ans?null:null});
+ ['नाम','शोहरत','तालियाँ',''].forEach((x,i)=>{const e=$(`<div class="opt" style="top:${y+300+i*G}px"><span class="bub"><span>${'ABCD'[i]}</span>${scrib()}</span><span>${x}</span></div>`);q.append(e);
+  if(!ans)anim.push(t=>{const u=eo((t-(.45+i*.3))/.35);e.style.opacity=u;e.style.transform=`translateX(${(1-u)*-40}px)`});
+  if(i==3){q.append($(`<div style="position:absolute;left:214px;top:${y+300+3*G+96}px;width:700px;border-bottom:6px dotted var(--blk);opacity:.55"></div>`))}
+  if(ans&&i==3){const p=e.querySelector('.sc');anim.push(t=>p.style.strokeDashoffset=1.1*(1-cl((t-t0-.75)/.75)))}
+ });return y}
+question(0,0,false);
+mon(2,3.75);mon(3,4.95);mon(5,6.15);mon(7,7.35);mon(8,17.55);mon(10,18.75);mon(11,23.55);
+// 1
+ph(1,{img:'rpf',x:72,y:372,w:930,h:420,r:-1.6,t:3.75,fx:.6});hw(1,{x:110,y:820,f:70,s:'10 दोस्त, एक साथ RPF में',t:4.0,r:-1.6});
+ph(1,{img:'library',x:330,y:952,w:690,h:500,r:1.8,t:4.95});hw(1,{x:92,y:1478,f:66,s:'अस्तौली की बेटियों के लिए\nफ्री लाइब्रेरी',t:5.15,r:-1});
+// 2
+ph(2,{img:'blood',x:72,y:376,w:800,h:470,r:1.4,t:6.15});hw(2,{x:120,y:868,f:70,s:'जन्मदिन पर रक्तदान शिविर',t:6.4,r:-1});
+ph(2,{img:'army',x:180,y:990,w:836,h:590,r:-1.8,t:7.35,fy:.3});hw(2,{x:92,y:1600,f:64,s:'रात 11:30, बच्चों के खाने की फ़िक्र',t:7.55,r:-.8});
+// 3
+ph(3,{seg:[{fr:'indep',n:120,t:10.95}],x:110,y:372,w:850,h:560,r:-1.4,t:8.55,fy:.25});hw(3,{x:120,y:950,f:64,s:'15 अगस्त, ब्रिगेडियर साहब के साथ',t:8.8,r:-1});
+ph(3,{seg:[{fr:'kabaddi',n:90,t:12.75}],x:250,y:1066,w:766,h:520,r:1.8,t:9.75,fy:.45});hw(3,{x:92,y:1600,f:66,s:'कबड्डी में खुद उतरे मैदान में',t:9.95,r:-1});
+// 4 assam, voice 11.5
+const V=15.1;
+pr(4,{x:96,y:362,f:132,s:'असम बाढ़ राहत',t:10.95});
+ph(4,{seg:[{fr:'talk',n:89,t:V-.35,fy:.5},{fr:'bags',n:50,t:V+2.52},{fr:'books',n:67,t:V+4.1}],x:76,y:524,w:936,h:850,r:-.8,t:11.1,fy:.3});
+[['उनके लोगों के लिए',0.1,1.6],['<b>क्या किया</b> जा सकता है',1.6,2.72],['एक <b>प्रपोज़ल</b> मैंने',2.72,3.78],['उनको दिया है',3.78,4.5],['<b>अपनी तरफ़ से</b>',4.5,5.9]].forEach(([s,a,b])=>{const e=$(`<div class="cap" style="top:1412px">${s}</div>`);sc[4].append(e);anim.push(t=>{const x=t-V;e.style.visibility=x>=a&&x<b?'visible':'hidden'})});
+hw(4,{x:0,y:1532,c:1080,f:84,s:'₹21 लाख की मदद',t:14.2,r:-1,d:.7});
+// 5
+ph(5,{img:'teachers',x:72,y:372,w:800,h:600,r:-1.5,t:17.55,fy:.1});hw(5,{x:120,y:992,f:72,s:'शिक्षक दिवस',t:17.8,r:-1.5});
+ph(5,{img:'diwali',x:236,y:1096,w:780,h:490,r:1.6,t:18.75,fy:.15});hw(5,{x:92,y:1604,f:70,s:'धनतेरस की पूजा',t:18.95,r:-1});
+// 6 hug
+ph(6,{seg:[{fr:'hug',n:150,t:24.75}],x:96,y:372,w:888,h:960,r:-1.2,t:19.95,fy:.4});
+pr(6,{x:96,y:1372,f:84,s:'UP होमगार्ड सम्मान समारोह',t:20.4});hw(6,{x:96,y:1476,f:92,s:'ये आँसू खुशी के हैं',t:21.0,r:-1.5,d:.7});
+// 7
+ph(7,{img:'upp',x:72,y:372,w:900,h:600,r:1.2,t:23.55,fy:.9});hw(7,{x:110,y:990,f:72,s:'UP Police के Rank-1',t:23.8,r:-1});
+ph(7,{img:'dp',x:330,y:1096,w:686,h:500,r:-1.8,t:24.75,fy:.25});hw(7,{x:92,y:1604,f:68,s:'हक़ की लड़ाई में बच्चों के साथ',t:24.95,r:-1});
+// 8
+pr(8,{x:92,y:356,f:196,s:'2 करोड़',t:25.95,css:'color:var(--omr)'});pr(8,{x:98,y:560,f:104,s:'बच्चों का परिवार',t:26.15});
+ph(8,{img:'cake',x:72,y:716,w:560,h:760,r:-1.8,t:26.4});ph(8,{img:'speech20',x:380,y:1130,w:636,h:470,r:2,t:27.6});
+// 9 answer
+const qy=question(9,35.4,true);
+hw(9,{x:222,y:qy+300+3*156-22,f:104,s:'बच्चों का भरोसा',t:31.0,d:.7,r:-1.5});
+sc[9].append($(`<div id="stamp" style="left:470px;top:1352px">सही उत्तर</div>`));const st=document.getElementById('stamp');
+anim.push(t=>{const u=(t-38.4)/.16;st.style.visibility=u>0?'visible':'hidden';st.style.transform=`rotate(-8deg) scale(${1+1.3*(1-eo(u))})`;st.style.opacity=cl(u*2)*.92});
+// END panel
+const end=$(`<div id="end" style="position:absolute;inset:0;background:var(--paper);overflow:hidden"></div>`);document.body.insertBefore(end,document.getElementById('grain'));
+for(let k=0;k<24;k++)end.append($(`<div class="tm" style="top:${30+k*80}px"></div>`));
+end.append($(`<canvas id="hc" width="1080" height="1216" style="position:absolute;left:0;top:704px"></canvas>`));im('img/hero.jpg');
+end.append($(`<div style="position:absolute;left:0;top:700px;width:1080px;height:6px;background:var(--omr)"></div>`));
+const e1=$(`<div class="pr" style="left:92px;top:196px;font-size:66px;font-family:KhS;color:var(--omr)">अगला प्रश्न पत्र</div>`),e2=$(`<div style="position:absolute;left:88px;top:276px;display:flex;gap:22px"></div>`),e3=$(`<div class="hw" style="left:92px;top:550px;font-size:86px;transform:rotate(-1deg)">तैयारी साथ में करेंगे</div>`);
+end.append(e1,e2,e3);[...'2027'].forEach(d=>e2.append($(`<div style="width:206px;height:236px;border:5px solid var(--omr);display:grid;place-items:center;font-family:Kh;font-size:226px;line-height:236px;overflow:hidden;color:var(--ink)"><span>${d}</span></div>`)));
+const ds=[...e2.querySelectorAll('span')],hc=document.getElementById('hc').getContext('2d');
+anim.push(t=>{const v=t>=E-.25;end.style.visibility=v?'visible':'hidden';if(!v)return;const u=eio((t-E+.25)/.5);end.style.transform=`translateY(${(1-u)*1920}px)`;
+ const I=im('img/hero.jpg'),z=1+.012*Math.max(0,t-E),w=1080*z,h=1480*z;hc.drawImage(I,(1080-w)*.6,(1216-h)*.92,w,h);
+ ds.forEach((d,i)=>{d.style.display='block';const q=(t-(E+.5+i*.15))/.14;d.style.opacity=cl(q*2);d.style.transform=`translateY(14px) scale(${1+.5*(1-eo(q))})`});
+ const q=cl((t-(E+1.35))/.7);e3.style.clipPath=`inset(-20% ${(1-q)*104-4}% -20% -4%)`});
+// camera + hud
+anim.push(t=>{let y=0;for(let i=1;i<S.length;i++)y+=H*eio((t-(S[i]-.28))/.5);cam.style.transform=`translateY(${-y}px)`;
+ const h=eo((t-3.45)/.4);hud.style.transform=`translateY(${(h-1)*330}px)`;
+ mbp.forEach((p,i)=>{const f=mfill.find(m=>m[0]==i);p.style.strokeDashoffset=1.1*(1-(f?cl((t-f[1])/.4):0))})});
+window.seek=t=>{anim.forEach(f=>f(t))};
+window.EV={voice:V,slap:[...[3.75,4.95,6.15,7.35,8.55,9.75,11.1,17.55,18.75,19.95,23.55,24.75,26.4,27.6].map(t=>WT(t)+.1),...[0,1,2,3].map(i=>E+.55+i*.15)],scribble:[...mfill.map(m=>[m[1],.4]),[36.15,.75],[37.0,.65],[E+1.35,.6],[WT(14.2),.6],[WT(21),.6]],whoosh:[...S.slice(1).map(s=>s-.28),E-.25],stamp:[38.45,WT(26)]};
+window.ready=Promise.all([...load,document.fonts.load('40px Kh','अ'),document.fonts.load('40px KhS','अ'),document.fonts.load('40px Ka','अ'),document.fonts.load('40px Mu','अ')]);
+</script></body></html>
