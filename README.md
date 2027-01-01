@@ -35,7 +35,7 @@ Fonts are Khand, Kalam and Mukta (SIL Open Font License), downloaded by `prepare
 
 ## ankit-sir-2026-story
 
-A 67.5 second emotional version that tells 2026 as one story, with sir's own speech between the moments.
+A 79.7 second emotional version that tells 2026 as one story, with nine short speech moments between the events. Speech has a light echo.
 
 - `output/ankit-sir-2026-story-no-music.mp4`: speech and transitions only, for adding a song inside Instagram
 - `./build.sh`: builds that file again

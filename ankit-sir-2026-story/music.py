@@ -32,7 +32,7 @@ ch=[(45,[60,64,69]),(41,[60,65,69]),(48,[60,64,67]),(43,[59,62,67])]
 mel=[[76,None,74,72],[72,None,69,None],[67,None,72,74],[74,None,71,None],[76,None,79,76],[77,None,76,72],[74,None,72,None],[71,None,74,None]]
 B=.9
 for i in range(int(D/3.6)+1):
-    t=i*3.6; root,tri=ch[i%4]; big=40.5<=t<60; mid=t>=9
+    t=i*3.6; root,tri=ch[i%4]; big=ev['big'][0]<=t<ev['big'][1]; mid=t>=9
     add(mus,strings([root,root+12]+tri,4.6),t-.3 if t>.3 else 0,(.34 if big else .22 if mid else .14))
     arp=[root,tri[0],tri[1],tri[2],tri[1]+12 if big else tri[1],tri[2],tri[1],tri[0]]
     for k,m in enumerate(arp): add(mus,piano(m,2.6,.8),t+k*B/2,(.20 if mid else .15)*(1.15 if k==0 else 1),-.25)
@@ -46,24 +46,31 @@ def whoosh(d=.7):
     n=int(SR*d); q=np.arange(n)/SR; return filt(rng.normal(0,1,n),[250,1800],'band')*np.sin(np.pi*q/d)**2
 def boom():
     n=int(SR*2.2); q=np.arange(n)/SR; return np.sin(2*np.pi*np.cumsum(38+42*np.exp(-q*14))/SR)*np.exp(-q*2.2)
-for t in ev['cuts']: add(fx,whoosh(),t-.35,.075)
-for t in(6.6,40.8,64.5): add(fx,boom(),t,.42)
+for t in ev['cuts']: add(fx,whoosh(),t-.35,.014)
+for t in ev['boom']: add(fx,boom(),t,.07)
 ir=rng.normal(0,1,(int(SR*2.4),2))*np.exp(-np.arange(int(SR*2.4))/SR*2.6)[:,None]; ir/=np.sqrt((ir**2).sum(0))
 mus+=.3*np.stack([fftconvolve(mus[:,c],ir[:,c])[:N] for c in(0,1)],1)
 if A.song:
     raw=subprocess.run(['ffmpeg','-v','error','-ss',str(A.song_start),'-i',A.song,'-t',str(D),'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout
-    g=np.frombuffer(raw,'<f4').reshape(-1,2).astype(float)[:N]; mus=np.zeros((N,2)); mus[:len(g)]=g*.13/np.sqrt((g**2).mean())
+    g=np.frombuffer(raw,'<f4').reshape(-1,2).astype(float)[:N]; mus=np.zeros((N,2)); mus[:len(g)]=g*.17/np.sqrt((g**2).mean())
     k=int(.8*SR); mus[:k]*=np.linspace(0,1,k)[:,None]
-LOW=.24 if A.song else .42
+LOW=.34 if A.song else .46
 duck=np.ones(N)
 for f,src0,a,b,off in ev['voice']:
     x,sr=sf.read(f'voice/{f}.wav',dtype='float64'); x=x.mean(1) if x.ndim>1 else x
     x=x[int((a-src0)*sr):int((b-src0)*sr)]; x=resample_poly(x,160,147) if sr==44100 else x
     x=filt(x,100,'high'); k=int(.05*SR); x[:k]*=np.linspace(0,1,k); k=int(.18*SR); x[-k:]*=np.linspace(1,0,k)
-    x*=.13/np.sqrt((x[np.abs(x)>.02]**2).mean()); i=int((a+off)*SR); vo[i:i+len(x)]+=x[:N-i]
-    duck[max(0,i-int(.3*SR)):i+len(x)+int(.2*SR)]=LOW
+    x*=.13/np.sqrt((x[np.abs(x)>.02]**2).mean()); i=int((a+off)*SR); j0=max(0,-i); i=max(0,i); x=x[j0:]; vo[i:i+len(x)]+=x[:N-i]
+    lo,hi=max(0,i-int(.3*SR)),i+len(x)+int(.25*SR)
+    level=np.sqrt((mus[lo:hi]**2).mean())+1e-9  # loud parts of the song are lowered further, so speech always leads
+    duck[lo:hi]=min(LOW,.13*10**(-11/20)/level)
 k=int(.35*SR); duck=fftconvolve(np.pad(duck,k,mode='edge'),np.ones(k)/k,'same')[k:-k][:N]
-w=fftconvolve(vo,ir[:,0])[:N]*.05
-out=(0 if NM else mus*duck[:,None]*1.0)+fx*(.8 if NM else 1)+(vo+w)[:,None]
+w=fftconvolve(vo,ir[:,0])[:N]*.06
+# light echo on every speech line: three soft repeats, each darker and quieter, moving left and right
+echo=np.zeros((N,2)); e=vo
+for n in range(1,4):
+    e=filt(e,[220,3400-600*n],'band'); d=int(.29*n*SR); g=.30*.55**(n-1); p=.45*(-1)**n
+    echo[d:,0]+=e[:N-d]*g*np.sqrt(1-p); echo[d:,1]+=e[:N-d]*g*np.sqrt(1+p)
+out=(0 if NM else mus*duck[:,None]*1.0)+fx*(.8 if NM else 1)+(vo+w)[:,None]+echo
 k=int(1.6*SR); out[-k:]*=np.linspace(1,0,k)[:,None]; out=np.tanh(out*1.1)/1.1; out*=.89/np.abs(out).max()
 sf.write('nomusic.wav' if NM else 'song.wav' if A.song else 'mix.wav',out,SR); print('ok',D,[round(float(20*np.log10(np.sqrt((out[int(a*SR):int((a+6)*SR)]**2).mean())+1e-9)),1) for a in range(0,int(D)-5,6)])
