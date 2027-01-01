@@ -1,0 +1,9 @@
+*.mp4
+*.wav
+*.png
+*.onnx
+*.json
+sp.html
+__pycache__/
+l.txt
+*.otf
