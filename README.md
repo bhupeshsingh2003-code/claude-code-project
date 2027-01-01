@@ -33,6 +33,13 @@ Photos, clips and speech are from Rojgar With Ankit's public YouTube videos. Mos
 
 Fonts are Khand, Kalam and Mukta (SIL Open Font License), downloaded by `prepare.sh`.
 
-### Not done yet
+## ankit-sir-2026-story
 
-An emotional version: sir's speech to the children in Assam, the year's moments with month and place, the Home Guard ceremony hug, then 2027. It needs the original speech videos, because YouTube asked for a login when they were downloaded.
+A 67.5 second emotional version that tells 2026 as one story, with sir's own speech between the moments.
+
+- `output/ankit-sir-2026-story-no-music.mp4`: speech and transitions only, for adding a song inside Instagram
+- `./build.sh`: builds that file again
+- `./build.sh my-song.mp3 20.4`: also mixes in your own song from 20.4 seconds, lowered under every speech line
+- `page.html`: scenes, story lines, captions and timing
+
+The version with a commercial song is deliberately not stored here, because this repository is public.

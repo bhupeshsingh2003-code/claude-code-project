@@ -19,3 +19,16 @@ ankit-sir-2026/part*.mp4
 ankit-sir-2026/parts.txt
 ankit-sir-2026/video.mp4
 ankit-sir-2026/st_*.png
+ankit-sir-2026-story/fr/
+ankit-sir-2026-story/*.ttf
+ankit-sir-2026-story/grain.png
+ankit-sir-2026-story/events.json
+ankit-sir-2026-story/*.wav
+ankit-sir-2026-story/part*.mp4
+ankit-sir-2026-story/parts.txt
+ankit-sir-2026-story/video.mp4
+ankit-sir-2026-story/st_*.png
+# commercial songs and videos that contain them stay out of this public repository
+*.mp3
+ankit-sir-2026-story/output/*shukriya*.mp4
+ankit-sir-2026-story/output/*song*.mp4
