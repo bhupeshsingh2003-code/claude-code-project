@@ -7,3 +7,9 @@ sp.html
 __pycache__/
 l.txt
 *.otf
+!gd.json
+gfx/
+br/
+mt/
+mk/
+*.ttf

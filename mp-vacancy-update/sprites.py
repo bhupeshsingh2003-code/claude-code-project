@@ -1,6 +1,7 @@
 import json; from plan import *; from lett import *
 o=[];M=[];y=0
 for a,b,t1,t2 in C:
+    if not t2: M.append({}); continue
     w2=line(t2)[1]/XH; hero=t2 in HERO; x2=min(176 if t2.isdigit() else (138 if hero else 118),930/w2)
     if not t1: x2=min(150 if hero else 128,930/w2)
     rec={'x2':x2}

@@ -24,11 +24,24 @@ ir=rng.normal(0,1,int(1.6*SR))*np.exp(-np.arange(int(1.6*SR))/SR*4.2); ir/=np.sq
 def whoosh(d,a): 
     t=np.arange(int(d*SR))/SR; w=rng.normal(0,1,len(t)); e=np.sin(np.pi*np.clip(t/d,0,1))**2; lo=sosfilt(butter(2,[300,1400],'bp',fs=SR,output='sos'),w); hi=sosfilt(butter(2,[1400,5000],'bp',fs=SR,output='sos'),w); k=t/d; return a*e*(lo*(1-k)+hi*k)
 def pop(a): t=np.arange(int(.09*SR))/SR; return a*np.sin(2*np.pi*(420*t+14*(1-np.exp(-t*60))))*np.exp(-48*t)
+sos=lambda lo,hi:butter(2,[lo,hi],'bp',fs=SR,output='sos')
+def ding(fs,d,a): tt=np.arange(int(d*SR))/SR; return a*sum(np.sin(2*np.pi*q*tt)*np.exp(-(3.5+k)*tt) for k,q in enumerate(fs))*np.minimum(tt/.002,1)
+def clk(a): tt=np.arange(int(.03*SR))/SR; return a*sosfilt(sos(1800,6500),rng.normal(0,1,len(tt)))*np.exp(-170*tt)
+def thud(a): tt=np.arange(int(.25*SR))/SR; return a*(np.sin(2*np.pi*(70*tt+6*(1-np.exp(-tt*40))))*np.exp(-16*tt)+.35*sosfilt(sos(400,3000),rng.normal(0,1,len(tt)))*np.exp(-40*tt))
 for a,b,t1,t2 in C:
-    if t2 in HERO: add(fx,s2o(b or a),pop(.10))
-for t in (3.42,11.14,20.94,26.90,35.75,45.34,53.28,61.87,69.00): add(fx,max(0,s2o(t)-.14),whoosh(.32,.09))
-for t in (29.06,38.14,42.66): 
-    tt=np.arange(int(1.2*SR))/SR; add(fx,s2o(t),.045*sum(np.sin(2*np.pi*q*tt) for q in(1174.7,1480,2349.3))*np.exp(-4.5*tt))
+    if t2 in HERO: add(fx,s2o(b or a),pop(.08))
+for t in (1.64,4.6,6.34,12.5,15.3,26.92,35.75,43.75,46.8,51.21,53.05,56.65,57.96,61.87,64.67,69.0): add(fx,max(0,s2o(t)-.15),whoosh(.34,.11))
+for k in range(6): add(fx,s2o(7.1+k*.2+(.28 if k>1 else 0)),pop(.07))
+add(fx,s2o(11.13),thud(.16)); add(fx,s2o(13.3),thud(.22)); add(fx,s2o(13.84),whoosh(.4,.10))
+for k in range(7): add(fx,s2o(4.85)+k*.14,clk(.22)); add(fx,s2o(51.33)+k*.16,clk(.22))
+for t in (15.62,21.0,23.3): add(fx,s2o(t),pop(.11)); add(fx,s2o(t)-.05,whoosh(.25,.08))
+for t in (29.06,38.14,42.62):
+    for k in range(14): add(fx,s2o(t)+.045*k*(1+k*.03),clk(.20))
+    add(fx,s2o(t)+.66,ding((1174.7,1480,2349.3),1.1,.05))
+for k in range(3): add(fx,s2o(43.95)+k*.14,pop(.09))
+add(fx,s2o(55.3),whoosh(1.0,.06)); add(fx,s2o(56.3),ding((1480,2217),.8,.045))
+for k in range(2): add(fx,s2o(61.97)+k*.16,ding((1568,2093,3136)[k:],1.0,.07))
+for k in range(4): add(fx,s2o(64.75)+k*.32,clk(.3))
 add(fx,.1,pop(.14))
 m,fx=m[:n],fx[:n]
 env=np.sqrt(np.convolve((v.mean(1))**2,np.ones(4800)/4800,'same')); act=np.convolve((env>.02).astype(float),np.ones(9600)/9600,'same')
