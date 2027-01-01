@@ -72,5 +72,5 @@ for n in range(1,4):
     e=filt(e,[220,3400-600*n],'band'); d=int(.29*n*SR); g=.30*.55**(n-1); p=.45*(-1)**n
     echo[d:,0]+=e[:N-d]*g*np.sqrt(1-p); echo[d:,1]+=e[:N-d]*g*np.sqrt(1+p)
 out=(0 if NM else mus*duck[:,None]*1.0)+fx*(.8 if NM else 1)+(vo+w)[:,None]+echo
-k=int(1.6*SR); out[-k:]*=np.linspace(1,0,k)[:,None]; out=np.tanh(out*1.1)/1.1; out*=.89/np.abs(out).max()
+k=int(2.6*SR); out[-k:]*=np.linspace(1,0,k)[:,None]; out=np.tanh(out*1.1)/1.1; out*=.89/np.abs(out).max()
 sf.write('nomusic.wav' if NM else 'song.wav' if A.song else 'mix.wav',out,SR); print('ok',D,[round(float(20*np.log10(np.sqrt((out[int(a*SR):int((a+6)*SR)]**2).mean())+1e-9)),1) for a in range(0,int(D)-5,6)])

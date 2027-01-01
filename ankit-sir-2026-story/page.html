@@ -23,67 +23,71 @@
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),3),sm=x=>{x=cl(x);return x*x*(3-2*x)};
 const L=[ // shots in order: d = seconds on screen, from = start inside the clip, h/y = picture height and top, b = brightness
 {fr:'path',n:327,d:6.5,b:1.04},{fr:'ttl',n:88,d:2.6,b:1.04,dim:.4},
-{img:'rpf',d:2.3,y:240,h:900,fx:.7,f:130},{img:'library',d:2.3,y:0,h:1290,fx:.45},
+{k:'rpf',img:'rpf1',d:1.75,h:1330,fx:.96,pan:-34},{img:'rpf2',d:1.85,h:1330,fx:.12,pan:60},{k:'lib',img:'library',d:2.2,h:1330,fx:.62},
 {k:'money',fr:'path',n:327,d:2.5,from:6.25,b:1.04},
-{img:'blood',d:2.1,y:0,h:1160,fx:.62},{img:'army',d:2.3,fx:.42,b:1.22},{k:'jai',fr:'indep',n:117,d:3.6,b:1,fx:.62},{img:'assamw',d:2.5,fx:.5},
-{k:'hal',fr:'hal',n:58,d:1.85,y:0,h:1330},{fr:'broll',n:279,d:1,from:2.5,h:1600,fx:.3,b:1.05},{fr:'broll',n:279,d:1.45,from:3.55,h:1600,fx:.45,b:1.1},{fr:'broll',n:279,d:1.45,from:6.5,h:1600,fx:.3,b:1.1},
+{k:'blood',img:'blood',d:2.1,h:1330,fx:.5,pan:170},{k:'army',img:'army',d:2.3,fx:.42,b:1.22},{k:'jai',fr:'indep',n:117,d:3.6,b:1,fx:.62},{k:'flood',img:'assamw',d:2.5,fx:.5},
+{k:'hal',fr:'hal',n:58,d:1.85,h:1330},{fr:'broll',n:279,d:1,from:2.5,h:1600,fx:.3,b:1.05},{fr:'broll',n:279,d:1.45,from:3.55,h:1600,fx:.45,b:1.1},{fr:'broll',n:279,d:1.45,from:6.5,h:1600,fx:.3,b:1.1},
 {k:'help',fr:'broll',n:279,d:1.5,from:1,h:1600,fx:.6},{fr:'broll',n:279,d:1.5,from:5.02,h:1600,fx:.4,b:1.15},
-{k:'klass',fr:'klass',n:79,d:2.4,b:1.04},{k:'promise',fr:'promise',n:124,d:4,b:1.04},
-{k:'cm',fr:'talk',n:167,d:4.2,y:0,h:1330},{fr:'broll',n:279,d:1.2,from:8.05,h:1600,fx:.5,b:1.2},
+{k:'promise',fr:'promise',n:124,d:4,b:1.04},
+{k:'cm',fr:'talk',n:167,d:4.2,h:1330},{fr:'broll',n:279,d:1.2,from:8.05,h:1600,fx:.5,b:1.2},
 {k:'kab',fr:'kabaddi',n:78,d:2.1,h:1600,fx:.3,b:1.05},{k:'tea',img:'teachers',d:2.1,fx:.5,b:1.08},
-{k:'shab',fr:'path',n:327,d:2.1,from:8.6,b:1.04},
 {k:'hug',fr:'hug',n:192,d:6.2,fx:.5},{k:'crowd',fr:'crowd',n:66,d:1.9,h:1600,fx:.45,b:1.05},{k:'diw',img:'diwali',d:1.9,fx:.34},
-{k:'upp',img:'upp',d:2.2,y:0,h:1330,fx:.5},{k:'cake',img:'cake',d:1.9,fx:.7},{img:'speech20',d:2.1,y:0,h:1230,fx:.5},
-{k:'dp',img:'dp',d:2.4,fx:.5},{k:'hero',img:'hero',d:7.55,h:1600,fx:.6,z:.01}];
+{k:'upp',img:'upps',d:2,h:1330,fx:.2,pan:40},{img:'upp',d:2,h:1330,fx:.5},
+{k:'ci0',fr:'ci0',n:69,d:2.1},{k:'ciA',fr:'ci',n:453,d:3.32,from:.08},{k:'ciB',fr:'ci',n:453,d:3.35,from:7.25},{k:'ciC',fr:'ci',n:453,d:2.05,from:12.95},
+{k:'cake',img:'cake',d:1.8,fx:.7},{img:'mithai',d:1.9,fx:.6},{k:'dance',fr:'dance',n:117,d:3.5},
+{k:'dp',img:'dp',d:2.4,fx:.5},{k:'ny',fr:'ny',n:480,d:15.7,h:1600,fx:.55},{k:'hero',img:'hero',d:5.2,h:1600,fx:.6,z:.01}];
 let acc=0;const AT={};const S=L.map(s=>{const q={...s,t:acc};if(s.k)AT[s.k]=acc;acc=+(acc+s.d).toFixed(3);q.e=acc;q.y=s.y||0;q.h=s.h||1920;return q});const DUR=acc;
-const at=(i,a,b,m,x)=>[S[i].t+a,S[i].e+b,m,x];
+const st=(k,d,m,x)=>[AT[k]+.2,AT[k]+d-.12,m,x];
 const T=[ // story lines
-at(2,.25,-.12,'मार्च','दस दोस्तों ने साथ पढ़ा,\nदसों साथ चुने गए'),at(3,.25,-.12,'अप्रैल','गाँव की बेटियों को मिली\nअपनी लाइब्रेरी'),at(5,.2,-.12,'जून','जन्मदिन आया,\nतो रक्तदान शिविर लगा'),
-at(6,.2,-.12,'अगस्त','रात 11:30 बजे भी फ़िक्र,\nबच्चों ने खाना खाया?'),at(8,.2,-.12,'अगस्त','फिर असम में बाढ़ आई,\nऔर सर वहाँ पहुँच गए'),
-[AT.help+.2,AT.help+2.88,'असम','बैग, किताबें\nऔर ₹21 लाख की मदद'],
-[AT.kab+.2,AT.kab+2,'अगस्त','गाँव की कबड्डी में\nखुद मैदान में उतर गए'],[AT.tea+.2,AT.tea+2,'सितंबर','शिक्षक दिवस,\nअपनी टीम के बीच'],
-[AT.hug+.7,AT.hug+3.1,'3 नवंबर','मेडल गले में था'],[AT.hug+3.3,AT.hug+6.05,'UP होमगार्ड सम्मान समारोह','और आँसू आँखों में'],[AT.crowd+.15,AT.crowd+1.8,'नवंबर','सामने थे\nहज़ारों और सपने'],
-[AT.diw+.15,AT.diw+1.8,'नवंबर','धनतेरस की पूजा,\nअपनों के साथ'],[AT.upp+.15,AT.upp+2.1,'दिसंबर','मंच पर आए\nUP Police के Rank-1'],[AT.cake+.15,AT.cake+3.88,'दिसंबर','परिवार हुआ\n2 करोड़ का'],[AT.dp+.2,AT.dp+2.3,'दिसंबर','और हक़ की लड़ाई में\nबच्चों के साथ खड़े रहे']];
-// speech: [voice file, file start, from, to, reel time - clip time], captions in clip time
-const A_='अंकित सर, असम में',G_='असम की एक बेटी से',C_='असम के CM से मिलने के बाद';
+st('rpf',3.6,'मार्च','दस दोस्तों ने साथ पढ़ा,\nदसों साथ चुने गए'),st('lib',2.2,'अप्रैल','गाँव की बेटियों को मिली\nअपनी लाइब्रेरी'),st('blood',2.1,'जून','जन्मदिन आया,\nतो रक्तदान शिविर लगा'),
+st('army',2.3,'अगस्त','रात 11:30 बजे भी फ़िक्र,\nबच्चों ने खाना खाया?'),st('flood',2.5,'अगस्त','फिर असम में बाढ़ आई,\nऔर सर वहाँ पहुँच गए'),st('help',3,'असम','बैग, किताबें\nऔर ₹21 लाख की मदद'),
+st('kab',2.1,'अगस्त','गाँव की कबड्डी में\nखुद मैदान में उतर गए'),st('tea',2.1,'सितंबर','शिक्षक दिवस,\nअपनी टीम के बीच'),
+[AT.hug+.7,AT.hug+3.1,'3 नवंबर','मेडल गले में था'],[AT.hug+3.3,AT.hug+6.05,'UP होमगार्ड सम्मान समारोह','और आँसू आँखों में'],st('crowd',1.9,'नवंबर','सामने थे\nहज़ारों और सपने'),
+st('diw',1.9,'नवंबर','धनतेरस की पूजा,\nअपनों के साथ'),st('upp',4,'दिसंबर','UP Police में चुने गए बच्चे,\nRank-1 मंच पर'),st('ci0',2.1,'दिसंबर','CISF में लगा एक लड़का\nसर से मिलने आया'),
+st('cake',3.7,'दिसंबर','परिवार हुआ\n2 करोड़ का'),st('dance',3.5,'दिसंबर','और बच्चों के साथ\nसर भी झूम उठे'),st('dp',2.4,'दिसंबर','हक़ की लड़ाई में भी\nबच्चों के साथ खड़े रहे')];
+// speech: f = [voice file, file start, from, to], o = reel time minus clip time, captions in clip time
+const A_='अंकित सर, असम में',G_='असम की एक बेटी से',C_='असम के CM से मिलने के बाद',I_='उस बच्चे ने सर से क्या कहा',N_='नए साल पर अंकित सर';
 const V=[
 {f:['s1',44.2,45.02,51.22],o:-45,by:A_,c:[[45.7,47.02,'पढ़ाई करो,\nअच्छे से'],[47.02,49.02,'पढ़ना ही\nएक रास्ता है'],[49.02,50.72,'गरीबी से\nनिकलने का'],[50.72,51.4,'ठीक है?']]},
 {f:['s1',44.2,51.27,53.56],o:AT.money-51.2,by:A_,c:[[51.3,52.4,'बहुत पैसे\nकमाओगे'],[52.4,53.6,'अगर आप अच्छे से\nपढ़ोगे']]},
 {f:['s5',0,.03,3.62],o:AT.jai,by:'15 अगस्त, एक ब्रिगेडियर के साथ',c:[[.05,1.74,'भारत माता\nकी जय!'],[1.74,3.55,'भारत माता\nकी जय!']]},
 {f:['s4',7.9,8.14,13.8],o:AT.hal-8.05,by:C_,c:[[8.16,9.4,'असम की\nजो हालत'],[9.4,10.5,'हमने वहाँ\nदेखी है'],[10.5,11.62,'उसके बारे में'],[11.62,12.56,'वहाँ शिक्षा में'],[12.56,13.75,'वो कितना\nपीछे है']]},
-{f:['s3',29.5,29.95,32.24],o:AT.klass-29.9,by:G_.replace('एक बेटी','बच्चों'),c:[[29.98,30.76,'आप बताओ'],[30.76,32.25,'आप कौन सी क्लास\nमें पढ़ते हो?']]},
 {f:['s2',.9,2.2,6.05],o:AT.promise-2.1,by:G_,c:[[2.25,3.7,'ये तो आर्मी में\nलगेगी'],[3.7,4.62,'है ना? पक्का?'],[4.62,6,'आप मुझसे\nप्रॉमिस करो']]},
 {f:['s4',7.9,13.8,19.1],o:AT.cm-13.7,by:C_,c:[[13.84,15.34,'उनके लोगों\nके लिए'],[15.34,16.5,'क्या किया\nजा सकता है'],[16.5,18.22,'एक प्रपोज़ल मैंने\nउनको दिया है'],[18.22,19,'अपनी तरफ़ से']]},
-{f:['s1',44.2,53.62,55.72],o:AT.shab-53.6,by:A_,c:[[53.66,54.6,'चलिए, शाबाश!'],[54.6,55.68,'कोई बात नहीं']]},
-{f:['s1',44.2,46.98,50.95],o:AT.hero+.5-47,by:'',c:[[47,49.02,'पढ़ना ही\nएक रास्ता है'],[49.02,50.9,'गरीबी से\nनिकलने का']]}];
+{f:['c1',27.5,28.02,31.28],o:AT.ciA-27.98,by:I_,c:[[28.06,28.84,'ये कह रहा है कि'],[28.84,31.25,'सर, आपसे मैं अपने\nलिए फ्री ले लूँगा']]},
+{f:['c1',27.5,35.2,38.48],o:AT.ciB-35.15,by:I_,c:[[35.22,37.45,'मैं किसी को\nअपने पैसे से'],[37.45,38.48,'बैच दिलाऊँगा']]},
+{f:['c1',27.5,40.9,42.82],o:AT.ciC-40.85,by:I_,c:[[40.92,42.85,'गरीब बच्चे को\nज़रूर दिलाऊँगा']]},
+{f:['n1',16.2,16.72,32.1],o:AT.ny-16.5,by:N_,c:[[17.5,18.2,'साल का\nक्या है?'],[18.2,21.1,'साल तो खुद-ब-खुद\nबदल जाएगा'],[21.1,23.75,'अगर कुछ\nबदलना ही है'],[23.75,25.2,'तो अपने'],[25.2,28,'घर के हाल\nबदलो'],[28,29.95,'आप सभी को\nनववर्ष की'],[29.95,31.9,'बहुत सारी\nशुभकामनाएँ']]}];
 const SP=V.flatMap(v=>v.c.map(([a,b,x])=>[a+v.o,b+v.o,x,v.by]));
 const els=[];const mk=(h,a,b,q)=>{const d=document.createElement('div');d.className='tx';d.innerHTML=h;document.body.insertBefore(d,$('#grain'));els.push([d,a,b,q])};
 T.forEach(([a,b,m,s])=>mk(`<div class="mo">${m}</div><div class="st">${s}</div>`,a,b,0));
 SP.forEach(([a,b,s,by])=>mk(`${by?`<div class="by">${by}</div>`:''}<div class="sp">${s}</div>`,a,b,1));
-const IM={},load=[];const im=s=>{if(!IM[s]){const i=new Image();i.src=s;IM[s]=i;load.push(i.decode())}return IM[s]};
-const f3=i=>String(i).padStart(3,'0');S.forEach(s=>{if(s.fr)for(let i=1;i<=s.n;i++)im(`fr/${s.fr}/${f3(i)}.jpg`);else im(`img/${s.img}.jpg`)});
+const IM=new Map(),f3=i=>String(i).padStart(3,'0');
+const srcAt=(s,t)=>s.fr?`fr/${s.fr}/${f3(cl(Math.floor((t-s.t+(s.from||0))*30+1.001),1,s.n))}.jpg`:`img/${s.img}.jpg`;
+async function need(u){if(IM.has(u))return;const i=new Image();i.src=u;await i.decode();IM.set(u,i);if(IM.size>24)IM.delete(IM.keys().next().value)}
+const im=u=>IM.get(u),load=[];
 const c=$('#c').getContext('2d'),o=document.createElement('canvas');o.width=1080;o.height=1920;const x=o.getContext('2d');
 const tiny=document.createElement('canvas');tiny.width=27;tiny.height=48;const y2=tiny.getContext('2d');
-function draw(s,t,al,i){const lt=t-s.t,I=s.fr?im(`fr/${s.fr}/${f3(cl(Math.floor((lt+(s.from||0))*30+1.001),1,s.n))}.jpg`):im(`img/${s.img}.jpg`),W=I.naturalWidth,H=I.naturalHeight;
+function draw(s,t,al,i){const lt=t-s.t,I=im(srcAt(s,t)),W=I.naturalWidth,H=I.naturalHeight;
  x.globalCompositeOperation='source-over';x.clearRect(0,0,1080,1920);x.filter=`saturate(.94) contrast(1.03) sepia(.06) brightness(${(s.b||1)*(s.dim?1-s.dim*sm(lt/.8):1)})`;
  const still=!s.fr,k=(still?1.03:1)+(s.z??(still?.028:.006))*Math.max(0,lt),q=Math.max(1080/W,s.h/H)*k,w=W*q,h=H*q;
- const dx=still?Math.sin(t*1.1+i)*5+(i%2?1:-1)*lt*7:0,dy=still?Math.cos(t*.9+i*2)*4:0;
+ const dx=still?Math.sin(t*1.1+i)*5+(s.pan?-lt*s.pan:(i%2?1:-1)*lt*7):0,dy=still?Math.cos(t*.9+i*2)*4:0;
  x.save();x.beginPath();x.rect(0,s.y,1080,s.h);x.clip();x.drawImage(I,cl((1080-w)*(s.fx??.5)+dx,1080-w,0),s.y+cl((s.h-h)*(s.fy??.35)+dy,s.h-h,0),w,h);x.restore();x.filter='none';
  const part=s.h<1900;
  if(part){x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,s.y,0,s.y+s.h),f=(s.f||0)/s.h,fb=(s.f||340)/s.h;g.addColorStop(0,f?'rgba(0,0,0,0)':'#000');if(f)g.addColorStop(f,'#000');g.addColorStop(1-fb,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
   x.globalCompositeOperation='destination-over';const sw=Math.min(W,H*.5625),sh=sw/.5625;y2.drawImage(I,(W-sw)*(s.fx??.5),(H-sh)*.5,sw,sh,0,0,27,48);x.imageSmoothingQuality='high';x.fillStyle='rgba(20,12,10,.26)';x.globalAlpha=1;
-  const o2=draw.b||(draw.b=document.createElement('canvas'));o2.width=1080;o2.height=1920;const z=o2.getContext('2d');z.imageSmoothingQuality='high';z.filter=`blur(26px) brightness(${1.02*(s.b||1)})`;z.drawImage(tiny,-60,-60,1200,2040);x.drawImage(o2,0,0)}
+  const o2=draw.b||(draw.b=document.createElement('canvas'));o2.width=270;o2.height=480;const z=o2.getContext('2d');z.imageSmoothingQuality='high';z.filter=`blur(7px) brightness(${1.02*(s.b||1)})`;z.drawImage(tiny,-15,-15,300,510);x.drawImage(o2,0,0,1080,1920)}
  c.globalAlpha=al;c.drawImage(o,0,0)}
-const E0=AT.hero+4.75;
-window.seek=t=>{c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#140c0a';c.fillRect(0,0,1080,1920);
- const X=.34;S.forEach((s,i)=>{if((i&&t<s.t-X/2)||t>=s.e+X/2)return;draw(s,Math.max(t,s.t),i?sm((t-s.t+X/2)/X):1,i)});
+const X=.34,E0=AT.hero+.5;
+window.seek=async t=>{const act=S.filter((s,i)=>!((i&&t<s.t-X/2)||t>=s.e+X/2));await Promise.all(act.map(s=>need(srcAt(s,Math.max(t,s.t)))));c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#140c0a';c.fillRect(0,0,1080,1920);
+ S.forEach((s,i)=>{if((i&&t<s.t-X/2)||t>=s.e+X/2)return;draw(s,Math.max(t,s.t),i?sm((t-s.t+X/2)/X):1,i)});
  // warm light at each cut
- S.forEach((s,i)=>{if(!i||!s.k&&s.fr=='broll')return;const u=(t-s.t+.1)/.7;if(u>0&&u<1){const k=Math.sin(Math.PI*Math.min(1,u*1.0))*(1-u)*.3,r=c.createRadialGradient(i%2?1080:0,500+i*37%500,0,i%2?1080:0,500+i*37%500,900);r.addColorStop(0,`rgba(255,150,80,${k})`);r.addColorStop(1,'rgba(255,120,60,0)');c.globalAlpha=1;c.globalCompositeOperation='screen';c.fillStyle=r;c.fillRect(0,0,1080,1920)}});
+ S.forEach((s,i)=>{if(!i||!s.k&&s.fr=='broll'||s.k=='ciB'||s.k=='ciC')return;const u=(t-s.t+.1)/.7;if(u>0&&u<1){const k=Math.sin(Math.PI*Math.min(1,u*1.0))*(1-u)*.3,r=c.createRadialGradient(i%2?1080:0,500+i*37%500,0,i%2?1080:0,500+i*37%500,900);r.addColorStop(0,`rgba(255,150,80,${k})`);r.addColorStop(1,'rgba(255,120,60,0)');c.globalAlpha=1;c.globalCompositeOperation='screen';c.fillStyle=r;c.fillRect(0,0,1080,1920)}});
  els.forEach(([d,a,b,q])=>{const v=t>=a&&t<b;d.style.visibility=v?'visible':'hidden';if(!v)return;const u=eo((t-a)/(q?.18:.42)),w=q?1:1-sm((t-b+.16)/.16);d.style.opacity=u*w;d.style.transform=`translateY(${(1-u)*(q?8:20)}px)`});
  const ti=$('#title'),a=sm((t-6.6)/.6)*(1-sm((t-8.85)/.3));ti.style.visibility=a>0?'visible':'hidden';ti.style.opacity=a;ti.style.transform=`translateY(${(1-eo((t-6.6)/.9))*40}px)`;
  const en=$('#end'),e=sm((t-E0)/.7);en.style.visibility=e>0?'visible':'hidden';en.style.opacity=e;en.style.transform=`translateY(${(1-eo((t-E0)/1))*40}px)`;
  const p=$('#path'),pv=sm((t-8.9)/.5)*(1-sm((t-E0+.4)/.4)),pr=cl((t-9.1)/(AT.hero-9.1));p.style.opacity=pv;$('#path i').style.height=pr*1278+'px';$('#path b').style.bottom=pr*1278-11+'px';
  document.body.style.opacity=1-sm((t-66.9)/.55)*.0};
-window.EV={dur:DUR,cuts:S.slice(2).filter(s=>s.k||!s.fr||s.fr=='indep').map(s=>s.t),boom:[6.6,AT.hug,E0],big:[AT.hug,AT.hero],voice:V.map(v=>[...v.f,v.o])};
+window.EV={dur:DUR,cuts:S.slice(2).filter(s=>(s.k||!s.fr)&&s.k!='ciB'&&s.k!='ciC').map(s=>s.t),boom:[6.6,AT.hug,E0],big:[AT.hug,AT.ny],voice:V.map(v=>[...v.f,v.o])};
 window.ready=Promise.all([...load,...['Ti','Kh','KhS'].map(f=>document.fonts.load('40px '+f,'अ'))]);
 </script></body></html>

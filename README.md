@@ -29,13 +29,13 @@ pip install -r requirements.txt
 
 ### Where the material came from
 
-Photos, clips and speech are from Rojgar With Ankit's public YouTube videos. Most photos are cropped video thumbnails. The captions, the months and the figure of ₹21 lakh follow the titles and dates of those videos, so check them before posting.
+Photos, clips and speech are from Rojgar With Ankit's public YouTube and Facebook videos. Most photos in this first version are cropped video thumbnails, and some of those have retouched faces. The captions, the months and the figure of ₹21 lakh follow the titles and dates of those videos, so check them before posting.
 
 Fonts are Khand, Kalam and Mukta (SIL Open Font License), downloaded by `prepare.sh`.
 
 ## ankit-sir-2026-story
 
-A 79.7 second emotional version that tells 2026 as one story, with nine short speech moments between the events. Speech has a light echo.
+A 1 minute 45 second emotional version that tells 2026 as one story, with sir's speech between the events. Speech has a light echo. Photos are frames from inside the videos, not the designed thumbnails, because thumbnail artwork alters faces.
 
 - `output/ankit-sir-2026-story-no-music.mp4`: speech and transitions only, for adding a song inside Instagram
 - `./build.sh`: builds that file again
