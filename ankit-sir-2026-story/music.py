@@ -32,7 +32,7 @@ ch=[(45,[60,64,69]),(41,[60,65,69]),(48,[60,64,67]),(43,[59,62,67])]
 mel=[[76,None,74,72],[72,None,69,None],[67,None,72,74],[74,None,71,None],[76,None,79,76],[77,None,76,72],[74,None,72,None],[71,None,74,None]]
 B=.9
 for i in range(int(D/3.6)+1):
-    t=i*3.6; root,tri=ch[i%4]; big=ev['big'][0]<=t<ev['big'][1]; mid=t>=9
+    t=i*3.6; root,tri=ch[i%4]; big=ev['big'][0]<=t<ev['big'][1]; mid=t>=ev['cuts'][0]
     add(mus,strings([root,root+12]+tri,4.6),t-.3 if t>.3 else 0,(.34 if big else .22 if mid else .14))
     arp=[root,tri[0],tri[1],tri[2],tri[1]+12 if big else tri[1],tri[2],tri[1],tri[0]]
     for k,m in enumerate(arp): add(mus,piano(m,2.6,.8),t+k*B/2,(.20 if mid else .15)*(1.15 if k==0 else 1),-.25)
