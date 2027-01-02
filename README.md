@@ -52,7 +52,7 @@ Edit of a 63 second classroom clip into a 53 second vertical reel (1080x1920, 30
 
 - `timeline.py`: what is cut out, every caption word with its time, and the camera moves
 - `page.html`: graphics, captions and logo
-- `matte.py`, `plate.py`, `fg.py`: cut the speaker out so graphics can run behind them
+- `frames.py`: the real footage with the board, reframed to 9:16; the board's colour continues above it to make room for graphics
 - `sound.py`: speech with the cuts applied, plus quiet sound effects made in code
 
 Posts and dates follow the speaker's slide and the MPESB 2027 exam calendar, which is tentative.

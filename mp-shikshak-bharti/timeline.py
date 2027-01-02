@@ -61,23 +61,25 @@ for l in C:
         L.append(dict(big=big,join=join,w=[(w.rsplit('@')[0],round(T(float(w.rsplit('@')[1])),3)) for w in h.split()]))
     cap.append(dict(t=L[0]['w'][0][1],l=L))
 for i,c in enumerate(cap):c['e']=cap[i+1]['t'] if i+1<len(cap) else T(59.5)
-# camera: P = standing in front of the graphics, F = close shot; (start, mode, scale at start, scale at end, seconds to move there)
-CAM=[(0,'P',1.80,1.84,0),(2.62,'F',2.76,2.92,.4),(5.31,'P',1.80,1.84,.4),(8.50,'F',2.76,2.84,.36),(9.58,'F',3.12,3.22,0),(11.80,'F',2.78,2.96,0),(13.10,'P',1.80,1.84,.4),
-(16.54,'F',2.90,3.06,.36),(18.50,'P',1.80,1.84,.4),(23.12,'F',2.74,2.80,.4),(24.38,'F',3.02,3.16,0),(26.84,'P',1.80,1.84,.4),(31.66,'F',2.76,2.86,.36),(33.41,'F',3.10,3.22,0),
-(36.08,'F',2.76,2.76,0),(39.67,'F',2.94,3.04,0),(41.33,'F',2.74,2.90,0),(43.44,'P',1.80,1.84,.4),(47.52,'F',2.76,2.86,.36),(49.00,'F',3.08,3.20,0),(50.56,'P',1.80,1.84,.4),(54.30,'F',2.80,2.94,.36),
-(56.64,'F',3.06,3.12,0),(58.04,'P',1.80,1.80,.5)]
-face=json.load(open(W+'/face.json'));box=json.load(open(W+'/box.json'));M=len(box)
-fn=[f[0] for f in face];ip=lambda k:np.interp(np.arange(M),fn,[k(f[2]) for f in face])
-fx=gf(ip(lambda b:b[0]+b[2]/2),9);fy=gf(ip(lambda b:b[1]+b[3]/2),16)
-bl,br=np.array(box).T;bx=gf((np.array(bl)+br)/2.,11)
+# camera: F = close, P = standing below the graphics, B = wide on the board; (start, mode, scale at start, at end, seconds to move there, B only: left edge in raw pixels over time)
+CAM=[(0,'P',1.60,1.63,0),(2.62,'F',2.40,2.50,.4),(5.31,'P',1.60,1.63,.4),(8.50,'F',2.40,2.46,.36),(9.58,'F',2.76,2.84,0),(11.80,'F',2.40,2.52,0),(13.10,'B',1.34,1.36,.4,[(13.1,60),(16.3,68)]),
+(16.54,'F',2.46,2.58,.36),(18.50,'B',1.12,1.13,.4,[(18.5,222),(21.1,234)]),(21.18,'P',1.60,1.63,.4),(23.12,'B',1.08,1.08,.4,[(23.12,62),(23.62,62),(24.3,266),(26.6,266)]),(26.84,'P',1.60,1.63,.4),(31.66,'F',2.40,2.48,.36),
+(33.41,'F',2.74,2.84,0),(36.08,'F',2.40,2.40,0),(39.67,'F',2.74,2.82,0),(41.33,'F',2.40,2.52,0),(43.44,'P',1.60,1.63,.4),(47.52,'F',2.40,2.48,.36),(49.00,'F',2.74,2.84,0),(50.56,'P',1.60,1.63,.4),(54.30,'F',2.40,2.52,.36),
+(56.64,'F',2.74,2.80,0),(58.04,'P',1.60,1.60,.5)]
+face=json.load(open(W+'/face.json'));M=face[-1][0]+1
+fx=gf(np.interp(np.arange(M+4),[f[0] for f in face],[f[2][0]+f[2][2]/2 for f in face]),9);fw=gf(fx,14)
 ease=lambda u:u*u*(3-2*u)
+BOT=683  # raw rows shown: the tool bar under the board stays out of the picture
 def pose(k,n):
-    st,mode,s0,s1,_=CAM[k];a=T(st)*30;b=T(CAM[k+1][0])*30 if k+1<len(CAM) else N
-    s=s0+(s1-s0)*np.clip((n-a)/max(1,b-a),0,1);j=src[n]
-    X=lambda v:min(max(v,1080-1280*s),0)  # stay inside the raw frame: at its edge the speaker would end in a straight cut
-    if mode=='P':return np.array([s,X(540-(.35*fx[j]+.65*bx[j])*s),1920-720*s,1])
-    x=X(540-fx[j]*s);u=np.clip((x+fx[j]*s-570)/150,0,1);d=105*u*u*(3-2*u)  # face drifting right: sit lower, clear of the logo
-    return np.array([s,x,min(max(650-fy[j]*s,1920-720*s),-20)+d,0])
+    st,mode,s0,s1=CAM[k][:4];a=T(st)*30;b=T(CAM[k+1][0])*30 if k+1<len(CAM) else N
+    s=s0+(s1-s0)*np.clip((n-a)/max(1,b-a),0,1);j=src[n];y=1920-BOT*s
+    if mode=='B':
+        p=CAM[k][5];l=p[0][1]
+        for (t0,l0),(t1,l1) in zip(p,p[1:]):
+            if n>=T(t0)*30:l=l0+(l1-l0)*ease(min(1,(n-T(t0)*30)/max(1,(T(t1)-T(t0))*30)))
+        x=-l*s
+    else:x=540-(fw if mode=='P' else fx)[j]*s
+    return np.array([s,min(max(x,1080-1268*s),-12*s),y,{'F':1290,'P':1482,'B':(838+y)/2}[mode]])
 cam=[]
 for n in range(N):
     k=max(i for i in range(len(CAM)) if T(CAM[i][0])*30<=n+1e-6);p=pose(k,n);d=CAM[k][4]*30;u=n-T(CAM[k][0])*30

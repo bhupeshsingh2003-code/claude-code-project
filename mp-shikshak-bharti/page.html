@@ -5,7 +5,6 @@
 body{width:1080px;height:1920px;background:#15131c;overflow:hidden;font-family:Pa;color:var(--w)}
 #st,#st>div,#st>img,#st>svg{position:absolute;left:0;top:0}#st{width:1080px;height:1920px;overflow:hidden}
 #st>div{width:1080px;height:1920px}
-.pl{transform-origin:0 0;will-change:transform}
 .o{color:var(--o)}
 .sc{position:absolute;inset:0;opacity:0}
 .a{position:absolute;white-space:pre;line-height:1.3}
@@ -21,10 +20,10 @@ body{width:1080px;height:1920px;background:#15131c;overflow:hidden;font-family:P
 .row b u{position:absolute;inset:0;border-radius:50%;background:#26233a;transform:scale(0)}
 </style>
 <div id="st">
- <img class="pl" id="p1" src="plate.jpg"><img class="pl" id="p2" src="plate2.jpg">
- <div id="back"></div>
  <img id="fg" width="1080" height="1920">
- <div id="shade" style="background:linear-gradient(#0000 76%,#0c0a1499 100%)"></div>
+ <div id="brd" style="transform-origin:0 0"></div>
+ <div id="back"></div>
+ <div id="shade" style="background:linear-gradient(#0000 82%,#0c0a1455 100%)"></div>
  <div id="full"></div>
  <div id="front"></div>
  <div id="caps"></div>
@@ -65,8 +64,8 @@ const count=(e,t0,d,n,f=v=>v.toLocaleString('en-IN'))=>{t0=T(t0);for(let i=0;i<d
  const a=build(s,0,13.15);rise(a[0].c,13.3);a[1].c.style.opacity=0;
  on(t=>{const u=io((t-T(13.95))/.3);a[1].c.style.opacity=.34*u});
  const b=build(s2,1,18.5);on(t=>{const u=io((t-T(18.55))/.25);b[0].c.style.opacity=L(1,.5,u)});rise(b[1].c,18.55);
- const ring=(s,y,t0)=>{const g=$(`<svg class="a" style="left:586px;top:${y}px" width="450" height="230"><path d="M52 124C40 44 150 20 262 20c110 0 158 40 152 96-8 66-110 92-214 88C110 200 40 170 60 100c12-40 60-64 120-74" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="1.02"/></svg>`,s).querySelector('path');t0=T(t0);on(t=>g.style.strokeDashoffset=1.02*(1-io((t-t0)/.5)));ev(t0,'pen')};
- ring(s,314,14.35);ring(s2,554,19.1);ev(T(13.3),'pop',.8);ev(T(18.55),'pop',.8)}
+ const ring=(x,y,t0,t1)=>{const g=$(`<svg style="position:absolute;left:${x-192}px;top:${y-92}px" width="380" height="184" preserveAspectRatio="none" viewBox="0 0 450 230"><path d="M52 124C40 44 150 20 262 20c110 0 158 40 152 96-8 66-110 92-214 88C110 200 40 170 60 100c12-40 60-64 120-74" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="1.02"/></svg>`,Q('brd')),p=g.querySelector('path');t0=T(t0);t1=T(t1);on(t=>{p.style.strokeDashoffset=1.02*(1-io((t-t0)/.5));g.style.opacity=t<t0?0:1-io((t-t1)/.15)});ev(t0,'pen')};
+ ring(216,322,14.5,16.5);ring(824,326,19.25,21.12);ev(T(13.3),'pop',.8);ev(T(18.55),'pop',.8)}
 
 /* 4 months tear down to April 2027 */
 {const s=scene(21.18,23.08);const M=['January','February','March','April'];
@@ -78,6 +77,10 @@ const count=(e,t0,d,n,f=v=>v.toLocaleString('en-IN'))=>{t0=T(t0);for(let i=0;i<d
  $('<svg class="a" style="left:0;top:-32px" width="540" height="70"><g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M80 8v44M130 8v44M410 8v44M460 8v44"/></g></svg>',w);
  const t1=t0+.1+3*st+.16;on(t=>{w.style.transform=`scale(${1+.07*Math.sin(Math.PI*cl((t-t1)/.32))})`});ev(t1,'ding')}
 
+/* 4b both together */
+{const s=scene(23.12,26.60);rise(txt(s,64,140,100,'Dono <span class="o">bhartiyan</span>'),23.2);
+ const a=txt(s,0,312,124,'6,000 <span class="o">+ 8,000</span>',1080,'center'),b=txt(s,0,498,176,'14,000 <span class="o">Pad</span>',1080,'center');pop(a,23.45);pop(b,24.45,'',.42);ev(T(23.45),'pop');ev(T(24.45),'boom',.8)}
+
 /* 5 TET + Chayan become one paper */
 const rows=(n,y0=128,dy=58)=>Array.from({length:n},(_,i)=>`<div class="row" style="top:${y0+i*dy}px"><b><u></u></b><b><u></u></b><b><u></u></b><i></i></div>`).join('');
 {const s=scene(26.84,31.62);
@@ -85,8 +88,8 @@ const rows=(n,y0=128,dy=58)=>Array.from({length:n},(_,i)=>`<div class="row" styl
  const a=$(`<div class="sheet"><h3>TET</h3>${rows(5)}</div>`,s),b=$(`<div class="sheet"><h3>Chayan</h3>${rows(5)}</div>`,s),c=$(`<div class="sheet"><h3>TET<span style="color:#d96c00"> + Chayan</span></h3>${rows(5)}</div>`,s);c.querySelector('h3').style.fontSize='50px';c.querySelector('h3').style.paddingTop='24px';
  const ta=T(27.5),tb=T(30.0),tm=T(30.88);
  on(t=>{const ua=bk((t-ta)/.45),ub=bk((t-tb)/.45),m=io((t-tm)/.3);
-  a.style.cssText=`left:${L(140,365,m)}px;top:${L(1300,340,ua)}px;transform:rotate(${L(-7,0,m)}deg);opacity:${t>=ta&&t<tm+.3?1:0}`;
-  b.style.cssText=`left:${L(590,365,m)}px;top:${L(1300,340,ub)}px;transform:rotate(${L(6,0,m)}deg);opacity:${t>=tb&&t<tm+.3?1:0}`;
+  a.style.cssText=`left:${L(L(-420,140,ua),365,m)}px;top:${340}px;transform:rotate(${L(-7,0,m)}deg);opacity:${t>=ta&&t<tm+.3?1:0}`;
+  b.style.cssText=`left:${L(L(1100,590,ub),365,m)}px;top:${340}px;transform:rotate(${L(6,0,m)}deg);opacity:${t>=tb&&t<tm+.3?1:0}`;
   const p=(t-tm-.28)/.3;c.style.cssText=`left:365px;top:340px;opacity:${p>0?1:0};transform:scale(${1+.1*Math.sin(Math.PI*cl(p))})`;
   h1.style.opacity=Math.min(io((t-T(26.9))/.3),1-m);h2.style.opacity=m});
  ev(ta,'flip');ev(tb,'flip');ev(tm+.28,'boom',.7)}
@@ -117,7 +120,7 @@ const rows=(n,y0=128,dy=58)=>Array.from({length:n},(_,i)=>`<div class="row" styl
 
 /* 7 answer sheet fills, stamp: Paas */
 {const s=scene(43.44,47.48);rise(txt(s,64,140,96,'Shikshak <span class="o">Bharti</span>'),43.5);
- const c=$(`<div class="sheet" style="left:290px;top:322px;width:500px;height:480px"><h3>Pariksha</h3>${rows(6,126,58)}</div>`,s);rise(c,43.5,.45,160);
+ const c=$(`<div class="sheet" style="left:290px;top:322px;width:500px;height:480px"><h3>Pariksha</h3>${rows(6,126,58)}</div>`,s);rise(c,43.5,.4,40);
  const pick=[1,0,2,1,0,2];[...c.querySelectorAll('.row')].forEach((r,i)=>{const u=r.querySelectorAll('u')[pick[i]],a=T(44.1)+i*.27;ev(a,'tick',1.3);on(t=>u.style.transform=`scale(${bk((t-a)/.2)})`)});
  const st=$('<div class="a" style="left:600px;top:470px;width:330px;height:330px;border-radius:50%;border:14px solid #e97a0c;background:#fff3dfee;color:#e06f00;font-size:104px;line-height:280px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35)">Paas!</div>',s),a=T(46.22);ev(a+.12,'stamp');
  on(t=>{const u=cl((t-a)/.16);st.style.opacity=u>0?1:0;st.style.transform=`rotate(-12deg) scale(${L(2.3,1,u*u)})`;const k=t-a-.16;c.style.marginTop=k>0&&k<.25?Math.sin(k*70)*7*(1-k/.25)+'px':'0'})}
@@ -127,8 +130,8 @@ const rows=(n,y0=128,dy=58)=>Array.from({length:n},(_,i)=>`<div class="row" styl
 
 /* 9 Varg 3, 2 done; Varg 1 next */
 {const s=scene(50.56,54.26);rise(txt(s,64,140,104,'Ab <span class="o">Varg 1</span>'),50.66);
- const P=[['Varg 3','8,000',60,640,50.7],['Varg 2','6,000',380,520,51.0],['Varg 1','jaldi!',700,350,51.9]];
- P.forEach(([a,b,x,y,t0],i)=>{const k=i==2,c=$(`<div class="card" style="left:${x}px;top:${y}px;width:320px;height:${1990-y}px;${k?'background:#e97a0c':''}"></div>`,s);
+ const bx=$('<div style="position:absolute;left:0;top:0;width:1080px;height:806px;overflow:hidden"></div>',s),P=[['Varg 3','8,000',60,600,50.7],['Varg 2','6,000',380,470,51.0],['Varg 1','jaldi!',700,330,51.9]];
+ P.forEach(([a,b,x,y,t0],i)=>{const k=i==2,c=$(`<div class="card" style="left:${x}px;top:${y}px;width:320px;height:${860-y}px;${k?'background:#e97a0c':''}"></div>`,bx);
   txt(c,0,8,70,a,320,'center');const n=txt(c,0,k?116:96,k?84:64,`<span class="${k?'':'o'}">${b}</span>`,320,'center');const q=T(t0);on(t=>{const u=bk((t-q)/.42);c.style.transform=`translateY(${(1-u)*600}px)`});ev(q,k?'boom':'pop',k?.7:.7);
   if(k){const z=T(52.7);on(t=>{const u=(t-z)*1.5;n.style.transform=`scale(${1+.08*Math.abs(Math.sin(Math.PI*cl(u,0,3)))})`})}})}
 
@@ -146,11 +149,10 @@ const caps=Q('caps'),CP=D.cap.map(c=>{if(c.hide)return{...c};
  return{...c,el:e,W}});
 function fit(){CP.forEach(c=>{if(!c.el)return;[...c.el.children].forEach(l=>{let f=l.dataset.b?138:98;l.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(l);const w=r.getBoundingClientRect().width;if(w>930)l.style.fontSize=Math.floor(f*930/w)+'px'});c.h=c.el.offsetHeight})}
 on(t=>{const k=D.cam[Math.min(D.n-1,Math.round(t*30))][3];CP.forEach(c=>{if(!c.el)return;const v=t>=c.t-.03&&t<c.e-.03;c.el.style.display=v?'':'none';if(!v)return;
- c.el.style.top=L(1290,1420,k)-c.h/2+'px';c.W.forEach(([s,w])=>{const u=(t-w+.04)/.16;s.style.opacity=cl(u*2.5);s.style.transform=`translateY(${(1-eo(u))*26}px) scale(${L(.82,1,bk(u))})`})})});
+ c.el.style.top=k-c.h/2+'px';c.W.forEach(([s,w])=>{const u=(t-w+.04)/.16;s.style.opacity=cl(u*2.5);s.style.transform=`translateY(${(1-eo(u))*26}px) scale(${L(.82,1,bk(u))})`})})});
 
-const p1=Q('p1'),p2=Q('p2'),fg=Q('fg'),FG=new URLSearchParams(location.search).get('fg')||'fg';
-window.seek=async t=>{const n=Math.min(D.n-1,Math.max(0,Math.round(t*30))),[s,x,y,k]=D.cam[n];
- for(const p of[p1,p2])p.style.transform=`translate(${x-420*s}px,${y-760*s}px) scale(${s})`;p2.style.opacity=k;
- A.forEach(f=>f(t));const u=`${FG}/${String(n).padStart(4,'0')}.webp`;if(fg.dataset.u!=u){fg.dataset.u=u;fg.src=u;await fg.decode().catch(()=>console.log('missing',u))}};
-window.ready=(async()=>{await document.fonts.load('40px Pa');await Promise.all([p1,p2,lg].map(i=>i.decode()));CP.forEach(c=>c.el&&(c.el.style.display=''));fit();await seek(0)})();
+const fg=Q('fg'),brd=Q('brd'),FG=new URLSearchParams(location.search).get('fg')||'fg';
+window.seek=async t=>{const n=Math.min(D.n-1,Math.max(0,Math.round(t*30))),[s,x,y]=D.cam[n];brd.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+ A.forEach(f=>f(t));const u=`${FG}/${String(n).padStart(4,'0')}.jpg`;if(fg.dataset.u!=u){fg.dataset.u=u;fg.src=u;await fg.decode().catch(()=>console.log('missing',u))}};
+window.ready=(async()=>{await document.fonts.load('40px Pa');await lg.decode();CP.forEach(c=>c.el&&(c.el.style.display=''));fit();await seek(0)})();
 </script>
