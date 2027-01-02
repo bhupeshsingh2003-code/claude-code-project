@@ -32,3 +32,10 @@ ankit-sir-2026-story/st_*.png
 *.mp3
 ankit-sir-2026-story/output/*shukriya*.mp4
 ankit-sir-2026-story/output/*song*.mp4
+# mp-shikshak-bharti: built files, the RWA logo and the finished reel (this repository is public)
+mp-shikshak-bharti/*.ttf
+mp-shikshak-bharti/*.png
+mp-shikshak-bharti/*.jpg
+mp-shikshak-bharti/data.js*
+mp-shikshak-bharti/events.json
+mp-shikshak-bharti/output/

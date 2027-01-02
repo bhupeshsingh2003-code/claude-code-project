@@ -43,3 +43,16 @@ A 1 minute 45 second emotional version that tells 2026 as one story, with sir's 
 - `page.html`: scenes, story lines, captions and timing
 
 The version with a commercial song is deliberately not stored here, because this repository is public.
+
+## mp-shikshak-bharti
+
+Edit of a 63 second classroom clip into a 53 second vertical reel (1080x1920, 30 fps) about MP teacher recruitment. All text is in Pacifico, half white and half orange, with the RWA logo in the upper right corner.
+
+`./build.sh RAW_CLIP.mp4` builds `output/mp-shikshak-bharti-reel.mp4`. The raw clip and the finished reel are not stored here, because this repository is public.
+
+- `timeline.py`: what is cut out, every caption word with its time, and the camera moves
+- `page.html`: graphics, captions and logo
+- `matte.py`, `plate.py`, `fg.py`: cut the speaker out so graphics can run behind them
+- `sound.py`: speech with the cuts applied, plus quiet sound effects made in code
+
+Posts and dates follow the speaker's slide and the MPESB 2027 exam calendar, which is tentative.

@@ -1,0 +1,156 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Pa;src:url(Pacifico.ttf)}
+:root{--o:#ff9a1f;--w:#fff;--ink:#14121f;--card:#2f2e63}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;background:#15131c;overflow:hidden;font-family:Pa;color:var(--w)}
+#st,#st>div,#st>img,#st>svg{position:absolute;left:0;top:0}#st{width:1080px;height:1920px;overflow:hidden}
+#st>div{width:1080px;height:1920px}
+.pl{transform-origin:0 0;will-change:transform}
+.o{color:var(--o)}
+.sc{position:absolute;inset:0;opacity:0}
+.a{position:absolute;white-space:pre;line-height:1.3}
+.cap{position:absolute;left:0;width:1080px;text-align:center;line-height:1.22;white-space:pre}
+.cap .ln{display:block;-webkit-text-stroke:12px #100e18;paint-order:stroke fill;filter:drop-shadow(0 7px 10px rgba(0,0,0,.55))}
+.cap span{display:inline-block;white-space:pre}
+.card{position:absolute;background:var(--card);border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.sheet{position:absolute;width:350px;height:440px;background:#fbf7ec;border-radius:14px;color:var(--ink);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.sheet h3{font-weight:400;font-size:62px;line-height:1.3;text-align:center;padding-top:14px;white-space:pre}
+.row{position:absolute;left:34px;right:34px;height:30px;display:flex;gap:16px;align-items:center}
+.row i{display:block;height:10px;border-radius:5px;background:#d6cfbf;flex:1}
+.row b{width:30px;height:30px;border-radius:50%;border:4px solid #c9762a;flex:none;position:relative;overflow:hidden}
+.row b u{position:absolute;inset:0;border-radius:50%;background:#26233a;transform:scale(0)}
+</style>
+<div id="st">
+ <img class="pl" id="p1" src="plate.jpg"><img class="pl" id="p2" src="plate2.jpg">
+ <div id="back"></div>
+ <img id="fg" width="1080" height="1920">
+ <div id="shade" style="background:linear-gradient(#0000 76%,#0c0a1499 100%)"></div>
+ <div id="full"></div>
+ <div id="front"></div>
+ <div id="caps"></div>
+ <img id="logo" src="logo.png" style="width:176px;height:176px;left:860px;top:112px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">
+</div>
+<script src="data.js"></script><script>
+const $=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;p&&p.append(e);return e},Q=i=>document.getElementById(i);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=u=>1-Math.pow(1-cl(u),3),io=u=>(u=cl(u),u*u*(3-2*u)),bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},L=(a,b,u)=>a+(b-a)*u;
+// raw clip time -> reel time
+const T=t=>{const f=t*30;for(const[a,b,o]of D.seg){if(f<a)return o/30;if(f<b)return(o+f-a)/30}return D.n/30};
+const EV=[],ev=(t,k,v=1)=>EV.push({t:+t.toFixed(3),k,v});window.EV=EV;
+const A=[],on=f=>A.push(f);                      // per-frame animation
+const back=Q('back'),full=Q('full'),front=Q('front');
+function scene(a,b,p=back,i=.3,o=.22){a=T(a);b=T(b);const e=$('<div class="sc"></div>',p);on(t=>{const v=t>=a-.02&&t<b+o;e.style.display=v?'':'none';if(v)e.style.opacity=i?Math.min(io((t-a)/i),1-io((t-b)/o)):1});return e}
+const pop=(e,t0,base='',d=.34)=>{t0=T(t0);on(t=>{const u=(t-t0)/d;e.style.opacity=cl(u*3);e.style.transform=`${base} scale(${L(.6,1,bk(u))})`});return e};
+const rise=(e,t0,d=.4,y=46)=>{t0=T(t0);on(t=>{const u=eo((t-t0)/d);e.style.opacity=u;e.style.transform=`translateY(${(1-u)*y}px)`});return e};
+const txt=(p,x,y,f,h,w,al='left')=>$(`<div class="a" style="left:${x}px;top:${y}px;font-size:${f}px;${w?`width:${w}px;`:''}text-align:${al}">${h}</div>`,p);
+const count=(e,t0,d,n,f=v=>v.toLocaleString('en-IN'))=>{t0=T(t0);for(let i=0;i<d*14;i++)ev(t0+i/14,'tick',.5);on(t=>{e.textContent=f(Math.round(n*eo((t-t0)/d)/10)*10)})};
+
+/* 1 hook */
+{const s=scene(1.37,2.62,back,0);
+ const a=txt(s,0,336,99,'MP Shikshak Bharti',1080,'center'),b=txt(s,0,462,182,'<span class="o">14,000 Pad</span>',1080,'center');
+ on(t=>{const u=t/1.1;a.style.transform=`scale(${L(1.03,1,eo(u))})`;b.style.transform=`scale(${L(1.05,1,eo(u))})`});ev(0,'boom',.8)}
+
+/* 2 one lakh empty chairs */
+{const s=scene(5.31,8.48);txt(s,64,128,112,'~1 Lakh <span class="o">pad</span>');
+ const t2=txt(s,68,272,66,'khaali <span class="o">kursiyan</span>');rise(t2,5.5);
+ const g=$('<svg class="a" style="left:0;top:380px" width="1080" height="420"></svg>',s);let h='';
+ for(let r=0;r<4;r++)for(let c=0;c<11;c++)h+=`<g class="ch" data-c="${c}" data-r="${r}"><path d="M8 0h36a6 6 0 0 1 6 6v34H2V6a6 6 0 0 1 6-6Z" fill="none" stroke="#fff" stroke-width="5"/><path d="M-3 46h58v11h-58z" fill="#ff9a1f"/><path d="M3 57v26M49 57v26" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+ g.innerHTML=h;const t0=T(5.9);[...g.querySelectorAll('.ch')].forEach(e=>{const c=+e.dataset.c,r=+e.dataset.r,d=t0+c*.05+r*.09,x=62+c*89,y=8+r*102;on(t=>{const u=bk((t-d)/.3);e.setAttribute('transform',`translate(${x+26} ${y+42}) scale(${Math.max(0,u)}) translate(-26 -42)`);e.style.opacity=cl((t-d)*12)});if(r==0)ev(d,'tick',.8)});
+ ev(T(5.9),'pop')}
+
+/* 3 ESB calendar: two rows */
+{const s=scene(13.10,16.50),s2=scene(18.50,21.14);
+ const build=(s,both,t0)=>{rise(txt(s,64,140,104,'ESB <span class="o">Calendar</span>'),t0);
+  const R=[['Madhyamik','Shikshak (Varg 2)','6,000',326],['Prathmik','Shikshak (Varg 3)','8,000',566]];
+  return R.map((r,i)=>{const c=$(`<div class="card" style="left:50px;top:${r[3]}px;width:980px;height:212px"></div>`,s);txt(c,40,12,76,r[0]);txt(c,42,112,52,`<span class="o">${r[1]}</span>`);const n=txt(c,482,18,124,`<span class="o">${r[2]}</span>`,450,'right');return{c,n}})};
+ const a=build(s,0,13.15);rise(a[0].c,13.3);a[1].c.style.opacity=0;
+ on(t=>{const u=io((t-T(13.95))/.3);a[1].c.style.opacity=.34*u});
+ const b=build(s2,1,18.5);on(t=>{const u=io((t-T(18.55))/.25);b[0].c.style.opacity=L(1,.5,u)});rise(b[1].c,18.55);
+ const ring=(s,y,t0)=>{const g=$(`<svg class="a" style="left:586px;top:${y}px" width="450" height="230"><path d="M52 124C40 44 150 20 262 20c110 0 158 40 152 96-8 66-110 92-214 88C110 200 40 170 60 100c12-40 60-64 120-74" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="1.02"/></svg>`,s).querySelector('path');t0=T(t0);on(t=>g.style.strokeDashoffset=1.02*(1-io((t-t0)/.5)));ev(t0,'pen')};
+ ring(s,314,14.35);ring(s2,554,19.1);ev(T(13.3),'pop',.8);ev(T(18.55),'pop',.8)}
+
+/* 4 months tear down to April 2027 */
+{const s=scene(21.18,23.08);const M=['January','February','March','April'];
+ const w=$('<div class="a" style="left:270px;top:346px;width:540px;height:440px;perspective:1400px"></div>',s);
+ rise(txt(s,64,140,104,'Pariksha <span class="o">kab?</span>'),21.18);
+ const t0=T(21.24),st=.135;
+ M.slice().reverse().forEach((m,k)=>{const i=3-k,l=$(`<div style="position:absolute;inset:0;background:#fbf7ec;border-radius:26px;overflow:hidden;transform-origin:50% 0;box-shadow:0 14px 30px rgba(0,0,0,.35)"><div style="height:150px;background:${i==3?'#e97a0c':'#3a3876'};text-align:center;font-size:${i==3?84:66}px;line-height:150px">${m}</div><div style="color:#14121f;text-align:center;font-size:176px;line-height:276px">2027</div></div>`,w);
+  if(i<3){const a=t0+.1+i*st;ev(a,'flip');on(t=>{const u=cl((t-a)/.2);l.style.transform=`rotateX(${u*u*100}deg)`;l.style.display=u>=1?'none':''})}});
+ $('<svg class="a" style="left:0;top:-32px" width="540" height="70"><g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M80 8v44M130 8v44M410 8v44M460 8v44"/></g></svg>',w);
+ const t1=t0+.1+3*st+.16;on(t=>{w.style.transform=`scale(${1+.07*Math.sin(Math.PI*cl((t-t1)/.32))})`});ev(t1,'ding')}
+
+/* 5 TET + Chayan become one paper */
+const rows=(n,y0=128,dy=58)=>Array.from({length:n},(_,i)=>`<div class="row" style="top:${y0+i*dy}px"><b><u></u></b><b><u></u></b><b><u></u></b><i></i></div>`).join('');
+{const s=scene(26.84,31.62);
+ const h1=txt(s,64,140,100,'TET <span class="o">aur Chayan</span>'),h2=txt(s,64,140,100,'Ek hi <span class="o">Pariksha</span>');
+ const a=$(`<div class="sheet"><h3>TET</h3>${rows(5)}</div>`,s),b=$(`<div class="sheet"><h3>Chayan</h3>${rows(5)}</div>`,s),c=$(`<div class="sheet"><h3>TET<span style="color:#d96c00"> + Chayan</span></h3>${rows(5)}</div>`,s);c.querySelector('h3').style.fontSize='50px';c.querySelector('h3').style.paddingTop='24px';
+ const ta=T(27.5),tb=T(30.0),tm=T(30.88);
+ on(t=>{const ua=bk((t-ta)/.45),ub=bk((t-tb)/.45),m=io((t-tm)/.3);
+  a.style.cssText=`left:${L(140,365,m)}px;top:${L(1300,340,ua)}px;transform:rotate(${L(-7,0,m)}deg);opacity:${t>=ta&&t<tm+.3?1:0}`;
+  b.style.cssText=`left:${L(590,365,m)}px;top:${L(1300,340,ub)}px;transform:rotate(${L(6,0,m)}deg);opacity:${t>=tb&&t<tm+.3?1:0}`;
+  const p=(t-tm-.28)/.3;c.style.cssText=`left:365px;top:340px;opacity:${p>0?1:0};transform:scale(${1+.1*Math.sin(Math.PI*cl(p))})`;
+  h1.style.opacity=Math.min(io((t-T(26.9))/.3),1-m);h2.style.opacity=m});
+ ev(ta,'flip');ev(tb,'flip');ev(tm+.28,'boom',.7)}
+
+/* 6 Simhastha batch: ghat at sunrise, full screen */
+{const a=T(36.08),s=scene(36.08,39.62,full,.16,.2);
+ const W=1080,bx=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}z`;
+ const sh=(x,b,w,h)=>{const t=b-h;return`M${x-w/2} ${b}V${b-h*.3}C${x-w*.46} ${b-h*.62} ${x-w*.2} ${b-h*.84} ${x-w*.09} ${t}h${w*.18}C${x+w*.2} ${b-h*.84} ${x+w*.46} ${b-h*.62} ${x+w/2} ${b-h*.3}V${b}Z M${x-w*.14} ${t-6}a${w*.14} ${w*.07} 0 0 1 ${w*.28} 0z M${x-w*.035} ${t-10-w*.1}h${w*.07}v${w*.12}h${-w*.07}z`};
+ const flag=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0V-74" stroke="#2a0d12" stroke-width="5"/><path class="fl" fill="#ff9a1f"/></g>`;
+ const H=1240,tm=(x,w,h)=>sh(x,H,w,h)+sh(x-w*.56,H,w*.42,h*.46)+sh(x+w*.56,H,w*.42,h*.46);
+ const g=$(`<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c0b26"/><stop offset=".55" stop-color="#7c1f22"/><stop offset=".8" stop-color="#e06a1a"/><stop offset="1" stop-color="#ffb64a"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2511c"/><stop offset=".35" stop-color="#6b1f22"/><stop offset="1" stop-color="#220a1c"/></linearGradient></defs>
+ <rect width="1080" height="1330" fill="url(#sky)"/><circle id="sun" cx="540" cy="900" r="205" fill="#ffd27a"/>
+ <g id="far" fill="#7a1f1e" opacity=".75"><path d="${sh(60,H,120,250)}${sh(300,H,110,210)}${sh(800,H,120,230)}${sh(1010,H,130,290)}${bx(-40,H-70,1160,80)}"/></g>
+ <g id="near"><path d="${tm(190,190,430)}${tm(905,180,400)}${bx(-60,H-46,1200,60)}" fill="#2a0d12"/>${flag(190,H-450,1)}${flag(905,H-420,1)}</g>
+ <g fill="#2a0d12"><path d="${[0,1,2,3].map(i=>bx(-20,1240+i*24,1120,18)).join('')}"/></g><g fill="#43161a"><path d="${[0,1,2,3].map(i=>bx(-20,1258+i*24,1120,6)).join('')}"/></g>
+ <rect y="1334" width="1080" height="600" fill="url(#riv)"/><g id="rip"></g><g id="diy"></g></svg>`,s);
+ const rip=g.querySelector('#rip'),diy=g.querySelector('#diy');let h='';const rn=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+ for(let i=0;i<34;i++)h+=`<rect rx="4" height="${5+i*.22}" fill="#ffc25e"/>`;rip.innerHTML=h;
+ const dy=[[130,1470,1],[330,1610,1.5],[905,1500,1.15],[720,1690,1.8],[545,1430,.85],[980,1740,2],[110,1780,2.1]];
+ diy.innerHTML=dy.map(()=>`<g><ellipse cx="0" cy="24" rx="44" ry="7" fill="#ffb64a" opacity=".45"/><path d="M-32 0h64c-4 18-16 24-32 24S-28 18-32 0Z" fill="#7c2d14"/><path class="f" d="M0 -40C14 -20 14 -4 0 0C-14 -4 -14 -20 0 -40Z" fill="#ffe08a"/></g>`).join('');
+ const k1=txt(s,0,210,92,'<span>RWA</span> <span class="o">ka</span>',1080,'center'),k2=txt(s,0,318,216,'Simhastha',1080,'center'),k3=txt(s,0,572,216,'<span class="o" style="color:#ffa62e">Batch</span>',1080,'center');
+ [k1,k2,k3].forEach(e=>e.style.textShadow='0 8px 26px rgba(40,6,14,.55)');pop(k1,36.14);pop(k2,36.92,'',.4);pop(k3,37.64);ev(T(36.92),'boom',.9);ev(T(37.64),'pop');ev(a,'whoosh',.8);
+ on(t=>{const u=t-a;if(u<-.1||u>4.5)return;g.querySelector('#sun').setAttribute('cy',L(1230,1045,eo(u/2.6)));
+  g.querySelector('#near').setAttribute('transform',`translate(${540*(1-L(1.06,1,io(u/3.4)))} ${H*(1-L(1.06,1,io(u/3.4)))}) scale(${L(1.06,1,io(u/3.4))})`);
+  g.querySelectorAll('.fl').forEach((f,i)=>{const w=Math.sin(u*6+i)*7;f.setAttribute('d',`M2 -74C24 ${-82+w} 44 ${-62-w} 74 ${-66+w}C48 ${-52} 30 ${-44+w} 2 -40Z`)});
+  [...rip.children].forEach((r,i)=>{const y=1342+i*i*.42+i*3,w=(300-i*4.5)*(.35+.65*rn(i))*(1+.3*Math.sin(u*3+i*1.7));r.setAttribute('x',540-w/2+Math.sin(u*2.2+i*2.1)*26);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('opacity',.62-i*.014)});
+  [...diy.children].forEach((d,i)=>{const[x,y,k]=dy[i];d.setAttribute('transform',`translate(${x+u*9*k} ${y+Math.sin(u*2+i)*5}) scale(${k})`);d.querySelector('.f').setAttribute('transform',`scale(${1+.12*Math.sin(u*17+i*2)} ${1+.16*Math.sin(u*13+i*3)})`)})})}
+
+/* 7 answer sheet fills, stamp: Paas */
+{const s=scene(43.44,47.48);rise(txt(s,64,140,96,'Shikshak <span class="o">Bharti</span>'),43.5);
+ const c=$(`<div class="sheet" style="left:290px;top:322px;width:500px;height:480px"><h3>Pariksha</h3>${rows(6,126,58)}</div>`,s);rise(c,43.5,.45,160);
+ const pick=[1,0,2,1,0,2];[...c.querySelectorAll('.row')].forEach((r,i)=>{const u=r.querySelectorAll('u')[pick[i]],a=T(44.1)+i*.27;ev(a,'tick',1.3);on(t=>u.style.transform=`scale(${bk((t-a)/.2)})`)});
+ const st=$('<div class="a" style="left:600px;top:470px;width:330px;height:330px;border-radius:50%;border:14px solid #e97a0c;background:#fff3dfee;color:#e06f00;font-size:104px;line-height:280px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35)">Paas!</div>',s),a=T(46.22);ev(a+.12,'stamp');
+ on(t=>{const u=cl((t-a)/.16);st.style.opacity=u>0?1:0;st.style.transform=`rotate(-12deg) scale(${L(2.3,1,u*u)})`;const k=t-a-.16;c.style.marginTop=k>0&&k<.25?Math.sin(k*70)*7*(1-k/.25)+'px':'0'})}
+
+/* 8 call to action */
+{const s=scene(49.02,50.54,front,.01,.16);const b=$('<div class="a" style="left:190px;top:1500px;width:700px;height:136px;border-radius:68px;background:#1d1b3c;border:7px solid #ff9a1f;font-size:66px;line-height:112px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)">Simhastha <span class="o">Batch</span></div>',s);pop(b,49.05);ev(T(49.05),'pop')}
+
+/* 9 Varg 3, 2 done; Varg 1 next */
+{const s=scene(50.56,54.26);rise(txt(s,64,140,104,'Ab <span class="o">Varg 1</span>'),50.66);
+ const P=[['Varg 3','8,000',60,640,50.7],['Varg 2','6,000',380,520,51.0],['Varg 1','jaldi!',700,350,51.9]];
+ P.forEach(([a,b,x,y,t0],i)=>{const k=i==2,c=$(`<div class="card" style="left:${x}px;top:${y}px;width:320px;height:${1990-y}px;${k?'background:#e97a0c':''}"></div>`,s);
+  txt(c,0,8,70,a,320,'center');const n=txt(c,0,k?116:96,k?84:64,`<span class="${k?'':'o'}">${b}</span>`,320,'center');const q=T(t0);on(t=>{const u=bk((t-q)/.42);c.style.transform=`translateY(${(1-u)*600}px)`});ev(q,k?'boom':'pop',k?.7:.7);
+  if(k){const z=T(52.7);on(t=>{const u=(t-z)*1.5;n.style.transform=`scale(${1+.08*Math.abs(Math.sin(Math.PI*cl(u,0,3)))})`})}})}
+
+/* 10 sign-off: corner logo grows into the end card */
+{const s=scene(58.04,70);const a=txt(s,0,620,112,'Rojgar <span class="o">with Ankit</span>',1080,'center');rise(a,58.4);ev(T(58.04),'whoosh');ev(T(58.45),'ding')}
+const lg=Q('logo');on(t=>{const a=T(58.04),u=io((t-a)/.5),z=L(176,470,u);lg.style.width=lg.style.height=z+'px';lg.style.left=L(860,305,u)+'px';lg.style.top=L(112,140,u)+'px'});
+
+/* camera moves: soft whoosh when the framing changes between close and board */
+D.cuts.forEach(([t,m],i)=>{if(i&&m!=D.cuts[i-1][1]&&t<T(58))ev(t,'whoosh',.8)});
+
+/* captions: first line white, second line orange */
+const caps=Q('caps'),CP=D.cap.map(c=>{if(c.hide)return{...c};
+ const e=$('<div class="cap"></div>',caps),W=[];c.l.forEach((l,i)=>{let ln=l.join?e.lastChild:$('<div class="ln"></div>',e);
+  l.w.forEach(([w,t],j)=>{const s=$(`<span class="${i?'o':''}">${w}</span>`,ln);if(j<l.w.length-1)ln.append(' ');W.push([s,t])});if(l.big)ln.dataset.b=1});
+ return{...c,el:e,W}});
+function fit(){CP.forEach(c=>{if(!c.el)return;[...c.el.children].forEach(l=>{let f=l.dataset.b?138:98;l.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(l);const w=r.getBoundingClientRect().width;if(w>930)l.style.fontSize=Math.floor(f*930/w)+'px'});c.h=c.el.offsetHeight})}
+on(t=>{const k=D.cam[Math.min(D.n-1,Math.round(t*30))][3];CP.forEach(c=>{if(!c.el)return;const v=t>=c.t-.03&&t<c.e-.03;c.el.style.display=v?'':'none';if(!v)return;
+ c.el.style.top=L(1290,1420,k)-c.h/2+'px';c.W.forEach(([s,w])=>{const u=(t-w+.04)/.16;s.style.opacity=cl(u*2.5);s.style.transform=`translateY(${(1-eo(u))*26}px) scale(${L(.82,1,bk(u))})`})})});
+
+const p1=Q('p1'),p2=Q('p2'),fg=Q('fg'),FG=new URLSearchParams(location.search).get('fg')||'fg';
+window.seek=async t=>{const n=Math.min(D.n-1,Math.max(0,Math.round(t*30))),[s,x,y,k]=D.cam[n];
+ for(const p of[p1,p2])p.style.transform=`translate(${x-420*s}px,${y-760*s}px) scale(${s})`;p2.style.opacity=k;
+ A.forEach(f=>f(t));const u=`${FG}/${String(n).padStart(4,'0')}.webp`;if(fg.dataset.u!=u){fg.dataset.u=u;fg.src=u;await fg.decode().catch(()=>console.log('missing',u))}};
+window.ready=(async()=>{await document.fonts.load('40px Pa');await Promise.all([p1,p2,lg].map(i=>i.decode()));CP.forEach(c=>c.el&&(c.el.style.display=''));fit();await seek(0)})();
+</script>
