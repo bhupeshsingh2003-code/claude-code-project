@@ -23,6 +23,6 @@ for e in EV:
 env=np.ones(N);m=v+fx[:N,None];f=int(.35*R);m[-f:]*=np.linspace(1,0,f)[:,None]
 db=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9);print('speech rms',round(db(v),1),'dB, effects peak',round(20*np.log10(abs(fx).max()),1),'dB')
 def enc(af):return subprocess.run(['ffmpeg','-hide_banner','-y','-f','f32le','-ar',str(R),'-ac','2','-i','-','-af',af,'-ar',str(R),out],input=m.astype(np.float32).tobytes(),capture_output=True,check=True).stderr.decode()
-j=enc('loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json');j=json.loads(j[j.rindex('{'):j.rindex('}')+1])
-enc(f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+j=enc('loudnorm=I=-14:TP=-2:LRA=11:print_format=json');j=json.loads(j[j.rindex('{'):j.rindex('}')+1])
+enc(f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
 print('in',j['input_i'],'LUFS -> -14')

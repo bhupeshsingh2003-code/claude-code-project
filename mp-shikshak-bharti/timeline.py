@@ -62,9 +62,9 @@ for l in C:
     cap.append(dict(t=L[0]['w'][0][1],l=L))
 for i,c in enumerate(cap):c['e']=cap[i+1]['t'] if i+1<len(cap) else T(59.5)
 # camera: F = close, P = standing below the graphics, B = wide on the board; (start, mode, scale at start, at end, seconds to move there, B only: left edge in raw pixels over time)
-CAM=[(0,'P',1.60,1.63,0),(2.62,'F',2.40,2.50,.4),(5.31,'P',1.60,1.63,.4),(8.50,'F',2.40,2.46,.36),(9.58,'F',2.76,2.84,0),(11.80,'F',2.40,2.52,0),(13.10,'B',1.34,1.36,.4,[(13.1,60),(16.3,68)]),
+CAM=[(0,'P',1.60,1.63,0),(2.62,'F',2.40,2.50,.4),(5.31,'P',1.60,1.63,.4),(8.50,'F',2.40,2.46,.36),(9.58,'F',2.76,2.84,0),(11.80,'F',2.40,2.52,0),(13.10,'B',1.28,1.30,.4,[(13.1,26),(16.3,32)]),
 (16.54,'F',2.46,2.58,.36),(18.50,'B',1.12,1.13,.4,[(18.5,222),(21.1,234)]),(21.18,'P',1.60,1.63,.4),(23.12,'B',1.08,1.08,.4,[(23.12,62),(23.62,62),(24.3,266),(26.6,266)]),(26.84,'P',1.60,1.63,.4),(31.66,'F',2.40,2.48,.36),
-(33.41,'F',2.74,2.84,0),(36.08,'F',2.40,2.40,0),(39.67,'F',2.74,2.82,0),(41.33,'F',2.40,2.52,0),(43.44,'P',1.60,1.63,.4),(47.52,'F',2.40,2.48,.36),(49.00,'F',2.74,2.84,0),(50.56,'P',1.60,1.63,.4),(54.30,'F',2.40,2.52,.36),
+(33.41,'F',2.12,2.20,0),(36.08,'F',2.40,2.40,0),(39.67,'F',2.74,2.82,0),(41.33,'F',2.40,2.52,0),(43.44,'P',1.60,1.63,.4),(47.52,'F',2.40,2.48,.36),(49.00,'F',2.74,2.84,0),(50.56,'P',1.60,1.63,.4),(54.30,'F',2.40,2.52,.36),
 (56.64,'F',2.74,2.80,0),(58.04,'P',1.60,1.60,.5)]
 face=json.load(open(W+'/face.json'));M=face[-1][0]+1
 fx=gf(np.interp(np.arange(M+4),[f[0] for f in face],[f[2][0]+f[2][2]/2 for f in face]),9);fw=gf(fx,14)
@@ -83,8 +83,12 @@ def pose(k,n):
 cam=[]
 for n in range(N):
     k=max(i for i in range(len(CAM)) if T(CAM[i][0])*30<=n+1e-6);p=pose(k,n);d=CAM[k][4]*30;u=n-T(CAM[k][0])*30
-    if k and u<d:p=pose(k-1,n)*(1-(e:=ease((u+1)/(d+1))))+p*e
-    cam.append([round(float(v),4) for v in p])
+    o=1
+    if k and u<d:
+        q=(u+1)/(d+1);e=ease(q);y=p[3];p=pose(k-1,n)*(1-e)+p*e
+        if 'B' in (CAM[k][1],CAM[k-1][1]):  # captions sit above the board in wide shots: switch place out of sight, never across the face
+            p[3]=y if q>.5 else pose(k-1,n)[3];o=0 if .15<q<(.85 if CAM[k][1]=='B' else .6) else 1
+    cam.append([round(float(v),4) for v in p]+[o])
 json.dump(dict(n=N,seg=seg,src=[int(v) for v in src],cap=cap,cam=cam,cuts=[[T(c[0]),c[1]] for c in CAM]),open('data.json','w'))
 open('data.js','w').write('window.D='+open('data.json').read())
 print('frames',N,'seconds',round(N/30,2),'raw 63.17')
