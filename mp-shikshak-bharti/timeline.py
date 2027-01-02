@@ -74,8 +74,10 @@ ease=lambda u:u*u*(3-2*u)
 def pose(k,n):
     st,mode,s0,s1,_=CAM[k];a=T(st)*30;b=T(CAM[k+1][0])*30 if k+1<len(CAM) else N
     s=s0+(s1-s0)*np.clip((n-a)/max(1,b-a),0,1);j=src[n]
-    if mode=='P':return np.array([s,540-(.35*fx[j]+.65*bx[j])*s,1920-720*s,1])
-    return np.array([s,540-fx[j]*s,min(max(650-fy[j]*s,1920-720*s),-20),0])
+    X=lambda v:min(max(v,1080-1280*s),0)  # stay inside the raw frame: at its edge the speaker would end in a straight cut
+    if mode=='P':return np.array([s,X(540-(.35*fx[j]+.65*bx[j])*s),1920-720*s,1])
+    x=X(540-fx[j]*s);u=np.clip((x+fx[j]*s-570)/150,0,1);d=105*u*u*(3-2*u)  # face drifting right: sit lower, clear of the logo
+    return np.array([s,x,min(max(650-fy[j]*s,1920-720*s),-20)+d,0])
 cam=[]
 for n in range(N):
     k=max(i for i in range(len(CAM)) if T(CAM[i][0])*30<=n+1e-6);p=pose(k,n);d=CAM[k][4]*30;u=n-T(CAM[k][0])*30
